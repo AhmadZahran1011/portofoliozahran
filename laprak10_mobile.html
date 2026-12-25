@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Praktikum Aplikasi Mobile - Ahmad Zahran (ResepKu - Animasi, Firebase Auth &amp; APK Rilis)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ocean-dark: #013a63;
+      --ocean-primary: #0077b6;
+      --ocean-accent: #0096c7;
+      --ocean-light: #f1faff;
+      --app-blue: #4275E8;
+      --app-red: #f44336;
+    }
+
+    body {
+      background-color: #f4f9fc;
+      color: #1b263b;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .laporan-hero {
+      background: linear-gradient(135deg, #012a4a 0%, #013a63 45%, #0077b6 100%);
+      position: relative;
+      overflow: hidden;
+      padding-top: 72px;
+      padding-bottom: 72px;
+      color: #fff;
+    }
+
+    .laporan-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .laporan-cover {
+      position: relative;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    }
+
+    .laporan-cover h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .laporan-cover h2 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #d0f0ff;
+      line-height: 1.5;
+    }
+
+    .badge-info {
+      background: rgba(0, 180, 216, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 30px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .report-body {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      padding: 40px 50px;
+    }
+
+    .report-body h3 {
+      color: #013a63;
+      font-weight: 700;
+      border-left: 5px solid #0096c7;
+      padding-left: 14px;
+      margin-top: 36px;
+      margin-bottom: 14px;
+    }
+
+    .report-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .report-body h4 {
+      color: #0077b6;
+      font-weight: 600;
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+
+    .report-body p {
+      color: #1b263b;
+      line-height: 1.85;
+      font-size: 1rem;
+      text-align: justify;
+    }
+
+    .step-card {
+      background: #f1faff;
+      border-left: 4px solid #0096c7;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+    }
+
+    .step-card h5 {
+      color: #013a63;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    .code-wrapper {
+      position: relative;
+      margin: 10px 0 14px;
+    }
+
+    .copy-code-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-code-btn:hover {
+      background: #0096c7;
+      color: #fff;
+      border-color: #0096c7;
+    }
+
+    .code-block {
+      background: #0d1117;
+      color: #c9d1d9;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: 'Courier New', Consolas, monospace;
+      font-size: 0.86rem;
+      margin: 0;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.55;
+    }
+
+    .tujuan-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e7f5ff;
+    }
+
+    .tujuan-item:last-child {
+      border-bottom: none;
+    }
+
+    .tujuan-item p {
+      margin: 0;
+      text-align: left;
+    }
+
+    .tujuan-icon {
+      background: #0096c7;
+      color: #fff;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .bab-divider {
+      background: linear-gradient(90deg, #013a63, #0096c7);
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 34px 0 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .kesimpulan-box {
+      background: linear-gradient(135deg, #e0f7ff, #b3e9ff);
+      border-radius: 14px;
+      padding: 28px 32px;
+      border-left: 6px solid #0077b6;
+      margin-top: 20px;
+    }
+
+    .kesimpulan-box li {
+      margin-bottom: 10px;
+      line-height: 1.75;
+      color: #1b263b;
+    }
+
+    .laporan-nav-pills .nav-link {
+      color: #013a63;
+      background: #e3f2fd;
+      border-radius: 30px;
+      font-weight: 600;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+
+    .laporan-nav-pills .nav-link:hover {
+      background: #bae6fd;
+    }
+
+    .laporan-nav-pills .nav-link.active {
+      background: #0096c7;
+      color: #fff;
+    }
+
+    .step-img-caption {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #5c677d;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .screenshot-placeholder {
+      background: #ffffff;
+      border: 2px dashed #90caf9;
+      border-radius: 12px;
+      padding: 22px 18px;
+      max-width: 480px;
+      margin: 0 auto;
+      color: #013a63;
+    }
+
+    .arch-table {
+      font-size: 0.9rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cfe8fc;
+    }
+
+    .arch-table thead th {
+      background: #013a63;
+      color: #fff;
+      border: none;
+      padding: 12px 14px;
+    }
+
+    .arch-table tbody td {
+      padding: 10px 14px;
+      vertical-align: top;
+      border-color: #e2eff9;
+    }
+
+    .arch-table tbody tr:nth-child(even) {
+      background-color: #f8fcff;
+    }
+
+    .brand-avatar {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #013a63, #0096c7);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .code-explain-list {
+      padding-left: 20px;
+      font-size: 0.94rem;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .code-explain-list li {
+      margin-bottom: 6px;
+      line-height: 1.65;
+    }
+
+    .qa-box {
+      background: #f8fcff;
+      border: 1px solid #cfe8fc;
+      border-left: 4px solid #0077b6;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+
+    .qa-box h5 {
+      color: #013a63;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .report-body {
+        padding: 24px 18px;
+      }
+      .laporan-cover {
+        padding: 26px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3 sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="#top">
+      <span class="brand-avatar me-2">AZ</span>
+      Ahmad Zahran
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#dasar-teori">Dasar Teori</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#langkah">Langkah &amp; Kode</a></li>
+        <li class="nav-item"><a class="nav-link" href="#hasil">Hasil &amp; Pengujian</a></li>
+        <li class="nav-item"><a class="nav-link" href="#analisis-latihan">Analisis &amp; Latihan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kesimpulan">Kesimpulan</a></li>
+      </ul>
+      <form class="d-flex ms-lg-3 mt-2 mt-lg-0" id="searchForm">
+        <input class="form-control me-2" id="searchInput" type="search" placeholder="Cari Firebase / kode...">
+        <button class="btn btn-outline-primary" type="submit">Cari</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO COVER ========== -->
+<div class="laporan-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-9">
+        <div class="laporan-cover">
+          <div style="font-size:2.5rem; margin-bottom:8px;">🚀</div>
+          <h1>Laporan Praktikum Aplikasi Mobile – Flutter</h1>
+          <h2>Animasi (<code>Hero</code> &amp; <code>AnimatedSwitcher</code>), Firebase Authentication, dan APK Rilis<br>
+            <span style="opacity:0.85; font-size:0.95em;">Studi Kasus: Aplikasi Katalog Resep &ldquo;ResepKu&rdquo; (Modul 10)</span>
+          </h2>
+          <div class="mt-3">
+            <span class="badge-info">Praktikum Aplikasi Mobile · Kelas A · ResepKu</span>
+          </div>
+          <hr style="border-color:rgba(255,255,255,0.3); margin:20px 0;">
+          <div class="row text-start g-3 mt-1">
+            <div class="col-sm-6">
+              <small style="opacity:0.75">Disusun Oleh</small>
+              <div class="fw-bold">Ahmad Zahran</div>
+              <div style="opacity:0.85; font-size:0.9rem;">NIM: 2411532004</div>
+            </div>
+            <div class="col-sm-6">
+              <small style="opacity:0.75">Dosen Pengampu &amp; Instansi</small>
+              <div class="fw-bold">Arifan Rahman, S.Kom. M.Kom</div>
+              <div style="opacity:0.85; font-size:0.9rem;">FTI · Departemen Informatika · Universitas Andalas (2026)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== KONTEN LAPORAN ========== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <!-- Nav Pills -->
+        <ul class="nav laporan-nav-pills mb-4 gap-2 flex-wrap">
+          <li class="nav-item"><a class="nav-link active" href="#tujuan">1-2. Judul &amp; Tujuan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dasar-teori">3. Dasar Teori</a></li>
+          <li class="nav-item"><a class="nav-link" href="#alat-bahan">4. Alat &amp; Bahan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#langkah">5. Langkah Kerja</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hasil">6. Hasil &amp; Pembahasan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#analisis-latihan">7. Analisis &amp; Latihan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kesimpulan">8. Kesimpulan</a></li>
+        </ul>
+
+        <div id="searchStatus" class="alert alert-info py-2 px-3 mb-3 d-none"></div>
+
+        <div class="report-body">
+
+          <!-- ===== 1 & 2. JUDUL DAN TUJUAN PRAKTIKUM ===== -->
+          <div id="tujuan" class="searchable-section">
+            <h3>1. Judul Praktikum</h3>
+            <div class="step-card">
+              <h5 class="mb-1">Animasi, Firebase Authentication, dan APK Rilis pada ResepKu</h5>
+              <p>Penerapan <em>Hero animation</em> dan <code>AnimatedSwitcher</code>, autentikasi pengguna dengan Firebase Authentication (email/password) melalui <code>AuthGate</code>, pengujian alur login dengan objek tiruan (<code>FakeAuthService</code>), serta pembuatan APK rilis yang ditandatangani lengkap dengan ikon dan izin <code>INTERNET</code> pada aplikasi Flutter <strong>ResepKu</strong>.</p>
+            </div>
+
+            <h3>2. Tujuan Praktikum</h3>
+            <p class="mb-2">Setelah menyelesaikan praktikum pada Modul 10 ini, mahasiswa mampu:</p>
+            <div>
+              <div class="tujuan-item">
+                <div class="tujuan-icon">1</div>
+                <p>Menerapkan <em>Hero animation</em> dan <code>AnimatedSwitcher</code> pada daftar, grid, dan halaman detail resep.</p>
+              </div>
+              <div class="tujuan-item">
+                <div class="tujuan-icon">2</div>
+                <p>Menghubungkan project Flutter dengan Firebase memakai FlutterFire CLI.</p>
+              </div>
+              <div class="tujuan-item">
+                <div class="tujuan-icon">3</div>
+                <p>Membuat halaman masuk/daftar dengan Firebase Authentication (email/password) dan <code>AuthGate</code> yang menentukan halaman pertama berdasarkan status login.</p>
+              </div>
+              <div class="tujuan-item">
+                <div class="tujuan-icon">4</div>
+                <p>Menguji alur login dengan <code>FakeAuthService</code>, lalu membangun APK rilis yang ditandatangani lengkap dengan ikon aplikasi dan izin <code>INTERNET</code>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 3. DASAR TEORI ===== -->
+          <div id="dasar-teori" class="searchable-section">
+            <h3>3. Dasar Teori</h3>
+            <p>
+              <strong>Animasi</strong> membuat antarmuka terasa hidup dan membantu pengguna memahami perpindahan konteks. Flutter menyediakan dua kelompok animasi: <em>implicit animation</em> (misalnya <code>AnimatedSwitcher</code>, <code>AnimatedContainer</code>) yang cukup diberi nilai akhir dan durasi, serta <em>explicit animation</em> yang dikendalikan manual menggunakan <code>AnimationController</code>, <code>Tween</code>, dan <code>Curve</code>. Untuk explicit animation, <code>State</code> perlu menyediakan <em>ticker</em> melalui <code>SingleTickerProviderStateMixin</code> dan controller wajib di-<em>dispose</em>.
+            </p>
+            <div class="step-card my-3">
+              <ul class="code-explain-list mb-0">
+                <li><strong>Hero:</strong> Widget dengan <code>tag</code> yang sama pada dua halaman akan &ldquo;terbang&rdquo; dari posisi asal ke posisi tujuan ketika berpindah halaman. Tag harus unik di dalam satu halaman.</li>
+                <li><strong>AnimatedSwitcher:</strong> Menganimasikan pergantian <code>child</code>. Child baru harus memiliki <code>key</code> yang berbeda, misalnya <code>ValueKey(isFavorite)</code>, agar Flutter mengenalinya sebagai widget baru.</li>
+                <li><strong>GestureDetector:</strong> Menangkap gestur seperti ketuk, ketuk dua kali (<code>onDoubleTap</code>), dan geser untuk memicu aksi atau animasi.</li>
+              </ul>
+            </div>
+            <p>
+              <strong>Firebase</strong> adalah platform <em>Backend-as-a-Service</em> dari Google. Layanan <strong>Firebase Authentication</strong> menyediakan pendaftaran, login, logout, penyimpanan sesi, dan reset password tanpa perlu membangun server sendiri. Proyek Flutter dihubungkan ke proyek Firebase dengan <strong>FlutterFire CLI</strong> (<code>flutterfire configure</code>) yang membuat file <code>firebase_options.dart</code> dan <code>google-services.json</code>. Status login dipantau melalui <code>Stream</code> <code>authStateChanges()</code> yang dibaca oleh <code>StreamBuilder</code> pada widget <code>AuthGate</code>; seperti <code>Future</code> pada <code>FutureBuilder</code>, stream tersebut dibuat sekali di <code>initState</code>.
+            </p>
+            <p>
+              Agar widget test tetap berjalan tanpa internet dan tanpa akun Firebase, layanan luar disembunyikan di balik kontrak abstrak <code>AuthService</code>: <code>FirebaseAuthService</code> dipakai oleh aplikasi, sedangkan <code>FakeAuthService</code> dipakai oleh test. Pola ini sama seperti <code>RecipeService(client: ...)</code> pada Modul 8 dan <code>FavoriteStore</code> pada Modul 9.
+            </p>
+            <p>
+              Tahap akhir pengembangan adalah <strong>deployment</strong>. Build rilis Android menghasilkan APK yang dioptimalkan dan wajib <strong>ditandatangani</strong> (<em>signed</em>) menggunakan <em>upload keystore</em> sebagai identitas pengembang. Berbeda dengan mode debug, build rilis hanya memakai manifest utama sehingga izin <code>android.permission.INTERNET</code> harus dideklarasikan secara eksplisit. Versi aplikasi diatur melalui <code>version</code> pada <code>pubspec.yaml</code> dengan format <code>versionName+versionCode</code>.
+            </p>
+          </div>
+
+          <!-- ===== 4. ALAT DAN BAHAN ===== -->
+          <div id="alat-bahan" class="searchable-section">
+            <h3>4. Alat dan Bahan</h3>
+            <p class="mb-2">Perangkat keras, perangkat lunak, dan sumber daya yang digunakan dalam praktikum ini meliputi:</p>
+            <div class="step-card mb-0">
+              <ul class="code-explain-list mb-0">
+                <li><strong>Perangkat Keras:</strong> Laptop/PC dengan koneksi internet aktif serta perangkat Android (Emulator Android atau ponsel fisik Android).</li>
+                <li><strong>Perangkat Lunak &amp; Lingkungan Pengembangan:</strong>
+                  <ul class="mt-1">
+                    <li>Flutter SDK (versi <em>stable</em>), Dart SDK, dan Visual Studio Code dengan ekstensi Flutter.</li>
+                    <li>Akun Google dan browser untuk <a href="https://console.firebase.google.com" target="_blank" rel="noopener noreferrer"><code>console.firebase.google.com</code></a>.</li>
+                    <li>Node.js (versi LTS) untuk Firebase CLI (<code>firebase-tools</code>) dan FlutterFire CLI (<code>flutterfire_cli</code>).</li>
+                    <li>JDK bawaan Android Studio yang menyediakan perintah <code>keytool</code>, serta <code>adb</code> (Android SDK platform-tools).</li>
+                  </ul>
+                </li>
+                <li><strong>Package / Pustaka Eksternal (<code>pubspec.yaml</code>):</strong>
+                  <ul class="mt-1">
+                    <li><code>firebase_core</code>: Menginisialisasi koneksi aplikasi dengan project Firebase.</li>
+                    <li><code>firebase_auth</code>: Autentikasi email/password (daftar, masuk, keluar, reset password).</li>
+                    <li><code>flutter_launcher_icons</code> (<em>dev_dependencies</em>): Membuat ikon aplikasi untuk semua ukuran layar, termasuk <em>adaptive icon</em>.</li>
+                    <li><code>provider</code>, <code>http</code>, <code>shared_preferences</code>, <code>sqflite</code>: Dari modul sebelumnya.</li>
+                    <li><code>cloud_firestore</code>: Untuk Latihan 3 (bonus) favorit per akun.</li>
+                  </ul>
+                </li>
+                <li><strong>Sumber Data &amp; Proyek Awal:</strong>
+                  <ul class="mt-1">
+                    <li>Proyek aplikasi <strong>ResepKu</strong> hasil pengerjaan Modul Praktikum 9.</li>
+                    <li>Layanan REST API publik <a href="https://dummyjson.com/recipes" target="_blank" rel="noopener noreferrer"><code>https://dummyjson.com/recipes</code></a> dan project Firebase <code>resepku-2411532004</code>.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ===== 5. LANGKAH KERJA PRAKTIKUM ===== -->
+          <div id="langkah">
+            <h3>5. Langkah Kerja / Langkah-Langkah Praktikum</h3>
+
+            <div class="step-card">
+              <h5>Struktur Folder Akhir Proyek</h5>
+              <p class="mb-2">File yang baru ditandai <code>+</code> dan file yang berubah ditandai <code>*</code>.</p>
+              <div class="code-wrapper">
+                <button type="button" class="copy-code-btn" data-copy-target="code-struktur">Salin Kode</button>
+                <div class="code-block" id="code-struktur">android/
+├── app/build.gradle.kts                 * (signing rilis)
+├── app/src/main/AndroidManifest.xml     * (nama, ikon, izin INTERNET)
+├── app/google-services.json             + (dibuat flutterfire configure)
+└── key.properties                       + (JANGAN di-commit)
+assets/icon/                             + (icon.png, icon_foreground.png)
+lib/
+├── main.dart                            * (Firebase.initializeApp, AuthGate)
+├── firebase_options.dart                + (dibuat flutterfire configure)
+├── services/auth_service.dart           + (AuthService, FirebaseAuthService)
+├── pages/
+│   ├── auth_gate.dart                   + (baru)
+│   ├── login_page.dart                  + (baru)
+│   ├── detail_page.dart                 * (Hero)
+│   └── settings_page.dart               * (akun dan Keluar)
+└── widgets/
+    ├── recipe_hero.dart                 + (baru)
+    ├── recipe_tile.dart                 * (Hero, AnimatedSwitcher)
+    └── recipe_grid_card.dart            * (Hero)
+test/
+├── fakes.dart                           * (FakeAuthService)
+├── auth_service_test.dart               + (baru)
+└── widget_test.dart                     * (login)</div>
+              </div>
+            </div>
+
+            <!-- BAGIAN A -->
+            <div class="searchable-section">
+              <div class="bab-divider">BAGIAN A — Hero dan Ikon Favorit Beranimasi</div>
+
+              <div class="step-card">
+                <h5>Langkah A.1 – Membuat Widget RecipeHero</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Membuat tag Hero untuk foto resep di satu tempat agar daftar, grid, dan detail selalu memakai tag yang sama.</p>
+                <p class="mb-1"><strong>Kode Program (<code>lib/widgets/recipe_hero.dart</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-a1">Salin Kode</button>
+                  <div class="code-block" id="code-a1">import 'package:flutter/material.dart';
+
+/// Hero untuk foto resep. Tag selalu dibuat di satu tempat agar foto
+/// di daftar, grid, dan detail memakai tag yang sama untuk resep yang sama.
+class RecipeHero extends StatelessWidget {
+  const RecipeHero({super.key, required this.recipeId, required this.child});
+
+  final int recipeId;
+  final Widget child;
+
+  static String tagFor(int recipeId) =&gt; 'recipe-image-$recipeId';
+
+  @override
+  Widget build(BuildContext context) {
+    return Hero(
+      tag: tagFor(recipeId),
+      // Yang "terbang" adalah foto dari halaman asal yang sudah tampil,
+      // bukan foto detail yang mungkin belum selesai dimuat.
+      flightShuttleBuilder: (flightContext, animation, direction,
+              fromHeroContext, toHeroContext) =&gt;
+          (fromHeroContext.widget as Hero).child,
+      child: child,
+    );
+  }
+}</div>
+                </div>
+                <p class="mb-1"><strong>Penjelasan Fungsi Kode:</strong></p>
+                <ul class="code-explain-list mb-0">
+                  <li><code>'recipe-image-$recipeId'</code>: Tag unik per resep; foto resep yang sama di halaman asal dan tujuan memakai tag yang sama.</li>
+                  <li><code>flightShuttleBuilder</code>: Menentukan widget yang tampil selama &ldquo;penerbangan&rdquo;. Foto dari halaman asal sudah tampil, sedangkan foto detail mungkin belum selesai dimuat.</li>
+                  <li><code>(fromHeroContext.widget as Hero).child</code>: Mengambil child Hero di halaman asal, yaitu foto yang sudah terlihat.</li>
+                </ul>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah A.2 – Hero dan AnimatedSwitcher pada RecipeTile</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Membungkus thumbnail dengan <code>RecipeHero</code> dan menganimasikan pergantian ikon hati dengan efek skala.</p>
+                <p class="mb-1"><strong>Kode Program (<code>lib/widgets/recipe_tile.dart</code> – bagian <code>leading</code> dan <code>trailing</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-a2">Salin Kode</button>
+                  <div class="code-block" id="code-a2">import 'package:resepku/widgets/recipe_hero.dart';
+
+      leading: SizedBox(
+        width: 56,
+        height: 56,
+        // Foto "terbang" ke halaman detail (tag sama dengan di DetailPage)
+        child: RecipeHero(
+          recipeId: recipe.id,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            // 56 dp x 3 (kepadatan layar umum) = 168 pixel
+            child: RecipeImage(url: recipe.image, cacheWidth: 168),
+          ),
+        ),
+      ),
+
+      trailing: IconButton(
+        // Hati kosong &lt;-&gt; penuh dengan animasi skala (key wajib berbeda)
+        icon: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          transitionBuilder: (child, animation) =&gt;
+              ScaleTransition(scale: animation, child: child),
+          child: Icon(
+            isFavorite ? Icons.favorite : Icons.favorite_border,
+            key: ValueKey(isFavorite),
+            color: isFavorite ? Colors.red : null,
+          ),
+        ),
+        // read: di dalam callback cukup "membaca", tidak perlu listen
+        onPressed: () =&gt; context.read&lt;FavoriteProvider&gt;().toggle(recipe),
+      ),</div>
+                </div>
+                <p><strong>Penjelasan Fungsi Kode:</strong> <code>ValueKey(isFavorite)</code> membuat ikon hati kosong dan penuh dianggap dua widget berbeda sehingga <code>AnimatedSwitcher</code> menjalankan <code>ScaleTransition</code> selama 250 ms setiap kali status favorit berubah.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah A.3 – Hero dan AnimatedSwitcher pada RecipeGridCard</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menerapkan animasi yang sama pada tampilan grid.</p>
+                <p class="mb-1"><strong>Kode Program (<code>lib/widgets/recipe_grid_card.dart</code> – di dalam <code>Stack</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-a3">Salin Kode</button>
+                  <div class="code-block" id="code-a3">import 'package:resepku/widgets/recipe_hero.dart';
+
+                RecipeHero(
+                  recipeId: recipe.id,
+                  child: RecipeImage(url: recipe.image, cacheWidth: 500),
+                ),
+
+                // di dalam Positioned
+                  child: IconButton.filledTonal(
+                    // Animasi skala yang sama dengan RecipeTile (key wajib berbeda)
+                    icon: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 250),
+                      transitionBuilder: (child, animation) =&gt;
+                          ScaleTransition(scale: animation, child: child),
+                      child: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                        key: ValueKey(isFavorite),
+                        color: isFavorite ? Colors.red : null,
+                      ),
+                    ),
+                    onPressed: () =&gt;
+                        context.read&lt;FavoriteProvider&gt;().toggle(recipe),
+                  ),</div>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah A.4 – Hero pada DetailPage</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menyediakan pasangan Hero di halaman tujuan dengan tag yang sama.</p>
+                <p class="mb-1"><strong>Kode Program (<code>lib/pages/detail_page.dart</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-a4">Salin Kode</button>
+                  <div class="code-block" id="code-a4">import 'package:resepku/widgets/recipe_hero.dart';
+
+// Versi ListView: foto di awal ListView
+          RecipeHero(
+            recipeId: recipe.id, // tag sama dengan di daftar dan grid
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: AspectRatio(
+                aspectRatio: 16 / 9,
+                child: RecipeImage(url: recipe.image),
+              ),
+            ),
+          ),
+
+// Versi SliverAppBar (Latihan 3 bonus Modul 7)
+          flexibleSpace: FlexibleSpaceBar(
+            title: Text(recipe.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            background: RecipeHero(
+              recipeId: recipe.id, // tag sama dengan di daftar dan grid
+              child: CachedNetworkImage(
+                // ... imageUrl, fit, placeholder, dan errorWidget tetap
+              ),
+            ),
+          ),</div>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah A.5 – Mencoba Animasi</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Memastikan foto beranimasi pada tampilan list dan grid.</p>
+                <p class="mb-2"><strong>Instruksi:</strong> Melakukan <em>hot reload</em>, mengetuk resep di tampilan list dan grid, lalu menekan <em>Back</em>. Untuk memperlambat animasi agar mudah di-screenshot, sementara ditambahkan kode berikut sebagai baris pertama <code>main</code>, kemudian dihapus kembali setelah mencoba:</p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-a5">Salin Kode</button>
+                  <div class="code-block" id="code-a5">import 'package:flutter/scheduler.dart';
+
+Future&lt;void&gt; main() async {
+  timeDilation = 5.0; // animasi 5x lebih lambat (hapus setelah mencoba)
+  // ...
+}</div>
+                </div>
+              </div>
+
+              <!-- CHECKPOINT 1 -->
+              <div class="step-card">
+                <h5>CHECKPOINT 1 — Bukti Wajib Modul (Hero &amp; AnimatedSwitcher)</h5>
+
+                <figure class="my-3 text-center">
+                  <img src="images/laprak10_checkpoint1a.png" alt="Screenshot 1 - Wajib Modul (Checkpoint 1a): Hero Sedang Terbang" class="img-fluid rounded shadow-sm" style="max-width: 340px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div class="screenshot-placeholder" style="display:none;">
+                    <div class="fw-bold mb-1">📸 SCREENSHOT 1 (Checkpoint 1a)</div>
+                    <small class="text-muted">Letakkan file <code>images/laprak10_checkpoint1a.png</code> untuk menampilkan foto resep yang sedang &ldquo;terbang&rdquo; (menggunakan <code>timeDilation</code>).</small>
+                  </div>
+                  <figcaption class="step-img-caption">Gambar 1. Screenshot 1 — Wajib Modul (Checkpoint 1a): Hero Sedang Terbang</figcaption>
+                </figure>
+                <ul class="code-explain-list mb-3">
+                  <li><strong>Keterangan:</strong> Screenshot saat foto resep sedang berpindah dari daftar menuju halaman detail dengan <code>timeDilation = 5.0</code>, lengkap dengan footer NIM dan Nama.</li>
+                  <li><strong>Tujuan:</strong> Membuktikan <em>Hero animation</em> dengan tag yang sama berjalan antarhalaman.</li>
+                </ul>
+
+                <figure class="my-3 text-center">
+                  <img src="images/laprak10_checkpoint1b.png" alt="Screenshot 2 - Wajib Modul (Checkpoint 1b): Halaman Detail Resep" class="img-fluid rounded shadow-sm" style="max-width: 340px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div class="screenshot-placeholder" style="display:none;">
+                    <div class="fw-bold mb-1">📸 SCREENSHOT 2 (Checkpoint 1b)</div>
+                    <small class="text-muted">Letakkan file <code>images/laprak10_checkpoint1b.png</code> untuk menampilkan halaman detail setelah animasi Hero selesai.</small>
+                  </div>
+                  <figcaption class="step-img-caption">Gambar 2. Screenshot 2 — Wajib Modul (Checkpoint 1b): Halaman Detail Resep</figcaption>
+                </figure>
+                <ul class="code-explain-list mb-0">
+                  <li><strong>Keterangan:</strong> Screenshot <code>DetailPage</code> setelah animasi selesai, memperlihatkan foto resep pada posisi akhirnya, lengkap dengan footer NIM dan Nama.</li>
+                  <li><strong>Tujuan:</strong> Membuktikan foto pada halaman detail menjadi tujuan Hero dari list maupun grid.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- BAGIAN B -->
+            <div class="searchable-section">
+              <div class="bab-divider">BAGIAN B — Login dengan Firebase Authentication</div>
+
+              <div class="step-card">
+                <h5>Langkah B.1 – Project Firebase dan Metode Email/Password</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menyiapkan project Firebase dan mengaktifkan metode login email/password.</p>
+                <p class="mb-1"><strong>Instruksi:</strong></p>
+                <ol class="code-explain-list mb-2">
+                  <li>Membuka <a href="https://console.firebase.google.com" target="_blank" rel="noopener noreferrer"><code>console.firebase.google.com</code></a> dan masuk dengan akun Google.</li>
+                  <li>Membuat project baru bernama <code>resepku-2411532004</code> (Google Analytics dinonaktifkan).</li>
+                  <li>Membuka <strong>Security → Authentication</strong> (tampilan lama: <strong>Build → Authentication</strong>), lalu klik <strong>Get started</strong>.</li>
+                  <li>Pada tab <strong>Sign-in method</strong>, memilih <strong>Email/Password</strong>, mengaktifkan sakelar pertama, lalu <strong>Save</strong>.</li>
+                </ol>
+                <p><strong>Catatan:</strong> Jika Email/Password belum diaktifkan, login dan daftar selalu gagal dengan kode <code>operation-not-allowed</code>.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah B.2 – Firebase CLI dan FlutterFire CLI</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menghubungkan project Flutter dengan project Firebase.</p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-b2">Salin Kode</button>
+                  <div class="code-block" id="code-b2"># Sekali per komputer
+npm install -g firebase-tools
+firebase login
+dart pub global activate flutterfire_cli
+
+# Di folder project resepku
+flutterfire configure</div>
+                </div>
+                <p><strong>Hasil yang Diharapkan:</strong> Setelah memilih project <code>resepku-2411532004</code> dan platform <code>android</code>, perintah ini membuat <code>lib/firebase_options.dart</code> dan <code>android/app/google-services.json</code>, serta menyesuaikan file Gradle. Jika muncul peringatan PATH, folder <code>%LOCALAPPDATA%\Pub\Cache\bin</code> ditambahkan ke PATH.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah B.3 – Memasang Package</h5>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-b3">Salin Kode</button>
+                  <div class="code-block" id="code-b3">flutter pub add firebase_core firebase_auth</div>
+                </div>
+                <p><strong>Catatan:</strong> Keduanya adalah plugin, sehingga aplikasi dihentikan lalu dijalankan ulang setelah semua langkah Bagian B selesai.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah B.4 – Membuat AuthService</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Membuat kontrak autentikasi dan implementasinya dengan Firebase, termasuk penerjemahan kode error menjadi pesan berbahasa Indonesia.</p>
+                <p class="mb-1"><strong>Kode Program (<code>lib/services/auth_service.dart</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-b4">Salin Kode</button>
+                  <div class="code-block" id="code-b4">import 'package:firebase_auth/firebase_auth.dart';
+
+/// Kontrak autentikasi. Widget hanya mengenal kontrak ini, sehingga
+/// widget test dapat memakai FakeAuthService tanpa Firebase.
+abstract interface class AuthService {
+  /// Mengirim email user setiap kali status login berubah (null = belum login).
+  Stream&lt;String?&gt; authStateChanges();
+
+  /// Email user yang sedang login, atau null.
+  String? get currentEmail;
+
+  Future&lt;void&gt; signIn(String email, String password);
+  Future&lt;void&gt; register(String email, String password);
+  Future&lt;void&gt; signOut();
+}
+
+/// Error autentikasi dengan pesan yang siap ditampilkan kepada user.
+class AuthException implements Exception {
+  AuthException(this.message);
+
+  final String message;
+
+  @override
+  String toString() =&gt; message;
+}
+
+/// Implementasi AuthService dengan Firebase Authentication (email/password).
+class FirebaseAuthService implements AuthService {
+  FirebaseAuthService([FirebaseAuth? auth])
+      : _auth = auth ?? FirebaseAuth.instance;
+
+  final FirebaseAuth _auth;
+
+  @override
+  Stream&lt;String?&gt; authStateChanges() =&gt;
+      _auth.authStateChanges().map((user) =&gt; user?.email);
+
+  @override
+  String? get currentEmail =&gt; _auth.currentUser?.email;
+
+  @override
+  Future&lt;void&gt; signIn(String email, String password) async {
+    try {
+      await _auth.signInWithEmailAndPassword(email: email, password: password);
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(messageFor(e.code));
+    }
+  }
+
+  @override
+  Future&lt;void&gt; register(String email, String password) async {
+    try {
+      // Setelah akun dibuat, Firebase otomatis menganggap user sudah login
+      await _auth.createUserWithEmailAndPassword(
+          email: email, password: password);
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(messageFor(e.code));
+    }
+  }
+
+  @override
+  Future&lt;void&gt; signOut() =&gt; _auth.signOut();
+
+  /// Kode error Firebase -&gt; pesan untuk user.
+  static String messageFor(String code) {
+    return switch (code) {
+      'invalid-email' =&gt; 'Format email tidak valid.',
+      // Firebase versi baru menyamarkan "email tidak terdaftar" dan
+      // "password salah" menjadi invalid-credential (lebih aman)
+      'invalid-credential' ||
+      'wrong-password' ||
+      'user-not-found' =&gt;
+        'Email atau password salah.',
+      'user-disabled' =&gt; 'Akun ini dinonaktifkan.',
+      'operation-not-allowed' =&gt;
+        'Login email/password belum diaktifkan di Firebase Console.',
+      'email-already-in-use' =&gt; 'Email sudah terdaftar. Silakan masuk.',
+      'weak-password' =&gt; 'Password terlalu lemah (minimal 6 karakter).',
+      'too-many-requests' =&gt;
+        'Terlalu banyak percobaan. Coba lagi beberapa saat lagi.',
+      'network-request-failed' =&gt; 'Tidak ada koneksi internet.',
+      _ =&gt; 'Terjadi kesalahan ($code).',
+    };
+  }
+}</div>
+                </div>
+                <p class="mb-1"><strong>Penjelasan Fungsi Kode:</strong></p>
+                <ul class="code-explain-list mb-0">
+                  <li><code>abstract interface class AuthService</code>: Kontrak yang dipakai widget; implementasinya dapat diganti, misalnya dengan <code>FakeAuthService</code> di test.</li>
+                  <li><code>Stream&lt;String?&gt; authStateChanges()</code>: Mengirim email setiap kali status login berubah; <code>null</code> berarti belum login.</li>
+                  <li><code>on FirebaseAuthException catch (e)</code>: Semua error <code>firebase_auth</code> bertipe ini dan memiliki field <code>code</code>.</li>
+                  <li><code>messageFor(code)</code>: Menerjemahkan kode menjadi pesan berbahasa Indonesia; <code>invalid-credential</code> sengaja tidak membedakan email salah dan password salah.</li>
+                  <li><em>Switch expression</em> (<code>=&gt;</code>): Fitur Dart 3 di mana setiap kasus menghasilkan nilai; <code>_</code> menangani kasus lainnya.</li>
+                </ul>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah B.5 – Membuat AuthGate</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menentukan halaman pertama (<code>LoginPage</code> atau <code>HomePage</code>) berdasarkan status login.</p>
+                <p class="mb-1"><strong>Kode Program (<code>lib/pages/auth_gate.dart</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-b5">Salin Kode</button>
+                  <div class="code-block" id="code-b5">import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:resepku/pages/home_page.dart';
+import 'package:resepku/pages/login_page.dart';
+import 'package:resepku/services/auth_service.dart';
+
+/// Menentukan halaman pertama berdasarkan status login.
+/// Tidak ada Navigator.push: saat status berubah, StreamBuilder
+/// melakukan build ulang dan menampilkan halaman yang sesuai.
+class AuthGate extends StatefulWidget {
+  const AuthGate({super.key});
+
+  @override
+  State&lt;AuthGate&gt; createState() =&gt; _AuthGateState();
+}
+
+class _AuthGateState extends State&lt;AuthGate&gt; {
+  // Stream dibuat SEKALI di initState, sama seperti Future pada P11
+  late final Stream&lt;String?&gt; _authStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _authStream = context.read&lt;AuthService&gt;().authStateChanges();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder&lt;String?&gt;(
+      stream: _authStream,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
+        final email = snapshot.data;
+        return email == null ? const LoginPage() : const HomePage();
+      },
+    );
+  }
+}</div>
+                </div>
+                <p><strong>Penjelasan Fungsi Kode:</strong> <code>AuthGate</code> tidak memakai <code>Navigator.push</code>. Ketika status login berubah, <code>StreamBuilder</code> melakukan build ulang dan langsung menampilkan halaman yang sesuai. Stream disimpan di <code>initState</code> agar tidak berlangganan ulang setiap kali <code>build</code> dipanggil.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah B.6 – Membuat LoginPage</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menyediakan satu form untuk dua mode, yaitu masuk dan daftar, lengkap dengan validasi dan penanganan error.</p>
+                <p class="mb-1"><strong>Kode Program (<code>lib/pages/login_page.dart</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-b6">Salin Kode</button>
+                  <div class="code-block" id="code-b6">import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:resepku/services/auth_service.dart';
+
+/// Halaman masuk dan daftar (satu form, dua mode).
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State&lt;LoginPage&gt; createState() =&gt; _LoginPageState();
+}
+
+class _LoginPageState extends State&lt;LoginPage&gt; {
+  final _formKey = GlobalKey&lt;FormState&gt;();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  bool _isRegister = false; // false = masuk, true = daftar
+  bool _loading = false;
+  bool _obscure = true;
+  String? _error;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future&lt;void&gt; _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    final auth = context.read&lt;AuthService&gt;(); // dibaca sebelum await
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final email = _emailController.text.trim();
+      final password = _passwordController.text;
+      if (_isRegister) {
+        await auth.register(email, password);
+      } else {
+        await auth.signIn(email, password);
+      }
+      // Berhasil: AuthGate otomatis menampilkan HomePage
+    } on AuthException catch (e) {
+      if (mounted) setState(() =&gt; _error = e.message);
+    } finally {
+      if (mounted) setState(() =&gt; _loading = false);
+    }
+  }
+
+  String? _validateEmail(String? value) {
+    final email = value?.trim() ?? '';
+    if (email.isEmpty) return 'Email wajib diisi';
+    if (!email.contains('@') || !email.contains('.')) {
+      return 'Format email tidak valid';
+    }
+    return null;
+  }
+
+  String? _validatePassword(String? value) {
+    if (value == null || value.isEmpty) return 'Password wajib diisi';
+    if (_isRegister &amp;&amp; value.length &lt; 6) return 'Minimal 6 karakter';
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 400),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Image.asset('assets/images/logo.png', height: 96),
+                    const SizedBox(height: 16),
+                    Text(
+                      _isRegister ? 'Buat akun ResepKu' : 'Masuk ke ResepKu',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 24),
+                    TextFormField(
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      autofillHints: const [AutofillHints.email],
+                      decoration: const InputDecoration(
+                        labelText: 'Email',
+                        prefixIcon: Icon(Icons.email_outlined),
+                      ),
+                      validator: _validateEmail,
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _passwordController,
+                      obscureText: _obscure,
+                      decoration: InputDecoration(
+                        labelText: 'Password',
+                        prefixIcon: const Icon(Icons.lock_outline),
+                        suffixIcon: IconButton(
+                          tooltip: _obscure
+                              ? 'Tampilkan password'
+                              : 'Sembunyikan password',
+                          icon: Icon(_obscure
+                              ? Icons.visibility
+                              : Icons.visibility_off),
+                          onPressed: () =&gt;
+                              setState(() =&gt; _obscure = !_obscure),
+                        ),
+                      ),
+                      validator: _validatePassword,
+                      onFieldSubmitted: (_) =&gt; _submit(),
+                    ),
+                    if (_error != null) ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        _error!,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: scheme.error),
+                      ),
+                    ],
+                    const SizedBox(height: 24),
+                    FilledButton(
+                      onPressed: _loading ? null : _submit,
+                      child: _loading
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Text(_isRegister ? 'Daftar' : 'Masuk'),
+                    ),
+                    TextButton(
+                      onPressed: _loading
+                          ? null
+                          : () =&gt; setState(() {
+                                _isRegister = !_isRegister;
+                                _error = null;
+                              }),
+                      child: Text(_isRegister
+                          ? 'Sudah punya akun? Masuk'
+                          : 'Belum punya akun? Daftar'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}</div>
+                </div>
+                <p class="mb-1"><strong>Penjelasan Fungsi Kode:</strong></p>
+                <ul class="code-explain-list mb-0">
+                  <li><code>final auth = context.read&lt;AuthService&gt;()</code>: Dibaca sebelum <code>await</code> sehingga <code>context</code> tidak dipakai setelah halaman mungkin sudah ditutup.</li>
+                  <li><code>_loading</code>: Tombol dinonaktifkan dan menampilkan indikator putar selama request berjalan agar tidak terkirim dua kali.</li>
+                  <li><code>if (mounted) setState</code>: Setelah login berhasil, <code>LoginPage</code> diganti <code>HomePage</code> oleh <code>AuthGate</code>; <code>setState</code> tidak boleh dipanggil pada State yang sudah dibuang.</li>
+                  <li><code>validator</code>: Kesalahan format diperiksa di aplikasi lebih dahulu sebelum request dikirim ke Firebase.</li>
+                  <li><code>_isRegister</code>: Mengganti judul, teks tombol, dan aturan validasi password (minimal 6 karakter saat daftar).</li>
+                </ul>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah B.7 – Inisialisasi Firebase di main.dart</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menginisialisasi Firebase sebelum <code>runApp</code>, mendaftarkan <code>AuthService</code>, dan menjadikan <code>AuthGate</code> sebagai halaman awal.</p>
+                <p class="mb-1"><strong>Kode Program (<code>lib/main.dart</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-b7">Salin Kode</button>
+                  <div class="code-block" id="code-b7">import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:resepku/data/favorite_database.dart';
+import 'package:resepku/firebase_options.dart';
+import 'package:resepku/pages/auth_gate.dart';
+import 'package:resepku/providers/favorite_provider.dart';
+import 'package:resepku/providers/settings_provider.dart';
+import 'package:resepku/services/auth_service.dart';
+import 'package:resepku/services/recipe_service.dart';
+import 'package:resepku/widgets/identity_footer.dart';
+
+Future&lt;void&gt; main() async {
+  // Wajib sebelum memakai plugin di dalam main
+  WidgetsFlutterBinding.ensureInitialized();
+  // Menghubungkan aplikasi dengan project Firebase (firebase_options.dart)
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  final settings = SettingsProvider();
+  final favorites = FavoriteProvider(FavoriteDatabase());
+  await Future.wait([settings.load(), favorites.load()]);
+
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: favorites),
+        Provider&lt;AuthService&gt;(create: (context) =&gt; FirebaseAuthService()),
+        // Provider biasa: RecipeService tidak berubah, jadi tidak perlu notifyListeners
+        Provider(
+          create: (context) =&gt; RecipeService(),
+          dispose: (context, service) =&gt; service.close(),
+        ),
+      ],
+      child: const ResepKuApp(),
+    ),
+  );
+}
+
+class ResepKuApp extends StatelessWidget {
+  const ResepKuApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final themeMode = context.watch&lt;SettingsProvider&gt;().themeMode;
+
+    return MaterialApp(
+      title: 'ResepKu',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorSchemeSeed: Colors.deepOrange,
+        fontFamily: 'Poppins', // didaftarkan di pubspec.yaml
+      ),
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.deepOrange,
+        brightness: Brightness.dark,
+        fontFamily: 'Poppins',
+      ),
+      themeMode: themeMode,
+      builder: (context, child) =&gt; IdentityFooter(child: child!), // footer NIM &amp; nama (Modul 6)
+      home: const AuthGate(), // login dulu, baru HomePage
+    );
+  }
+}</div>
+                </div>
+                <p class="mb-1"><strong>Penjelasan Fungsi Kode:</strong></p>
+                <ul class="code-explain-list mb-0">
+                  <li><code>Firebase.initializeApp</code> dipanggil dan di-<code>await</code> sebelum <code>runApp</code>, setelah <code>ensureInitialized</code>.</li>
+                  <li><code>AuthService</code> dipasang dengan <code>Provider</code> biasa karena perubahan status dikirim melalui <code>Stream</code>, bukan <code>notifyListeners</code>.</li>
+                  <li><code>home</code> kini <code>AuthGate</code>, bukan <code>HomePage</code>.</li>
+                </ul>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah B.8 – Akun dan Tombol Keluar di Pengaturan</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menampilkan email akun yang sedang masuk dan menyediakan tombol logout.</p>
+                <p class="mb-1"><strong>Kode Program (<code>lib/pages/settings_page.dart</code> – tambahan):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-b8">Salin Kode</button>
+                  <div class="code-block" id="code-b8">import 'package:resepku/services/auth_service.dart';
+
+    // di awal build, setelah baris settings
+    final email = context.read&lt;AuthService&gt;().currentEmail;
+
+          // di akhir children ListView
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.account_circle_outlined),
+            title: Text(email ?? '-'),
+            subtitle: const Text('Akun yang sedang masuk'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.logout),
+            title: const Text('Keluar'),
+            onTap: () {
+              final auth = context.read&lt;AuthService&gt;();
+              // Tutup semua halaman di atas AuthGate, lalu logout.
+              // AuthGate otomatis menampilkan LoginPage.
+              Navigator.of(context).popUntil((route) =&gt; route.isFirst);
+              auth.signOut();
+            },
+          ),</div>
+                </div>
+                <p><strong>Penjelasan Fungsi Kode:</strong> <code>popUntil((route) =&gt; route.isFirst)</code> menutup semua halaman di atas <code>AuthGate</code> lebih dahulu. Tanpa itu, halaman Pengaturan tetap tampil di atas <code>LoginPage</code> setelah logout.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah B.9 – Mencoba Login</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menguji alur daftar, masuk, sesi tersimpan, dan keluar.</p>
+                <p><strong>Instruksi:</strong> Menjalankan ulang aplikasi hingga halaman <em>Masuk ke ResepKu</em> tampil, mendaftar akun baru (password minimal 6 karakter), memeriksa akun di <strong>Firebase Console → Authentication → Users</strong>, menutup dan membuka kembali aplikasi (langsung ke <code>HomePage</code>), lalu keluar dari Pengaturan dan mencoba masuk dengan password salah hingga muncul pesan &ldquo;Email atau password salah.&rdquo;</p>
+              </div>
+
+              <!-- CHECKPOINT 2 -->
+              <div class="step-card">
+                <h5>CHECKPOINT 2 — Bukti Wajib Modul (Login Firebase)</h5>
+
+                <figure class="my-3 text-center">
+                  <img src="images/laprak10_checkpoint2a.png" alt="Screenshot 3 - Wajib Modul (Checkpoint 2a): Halaman Masuk dengan Pesan Error Password Salah" class="img-fluid rounded shadow-sm" style="max-width: 340px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div class="screenshot-placeholder" style="display:none;">
+                    <div class="fw-bold mb-1">📸 SCREENSHOT 3 (Checkpoint 2a)</div>
+                    <small class="text-muted">Letakkan file <code>images/laprak10_checkpoint2a.png</code> untuk menampilkan halaman Masuk dengan pesan &ldquo;Email atau password salah.&rdquo;</small>
+                  </div>
+                  <figcaption class="step-img-caption">Gambar 3. Screenshot 3 — Wajib Modul (Checkpoint 2a): Halaman Masuk dengan Pesan Error Password Salah</figcaption>
+                </figure>
+                <ul class="code-explain-list mb-3">
+                  <li><strong>Keterangan:</strong> Screenshot <code>LoginPage</code> setelah mencoba masuk dengan password yang salah, menampilkan pesan error berwarna merah, lengkap dengan footer NIM dan Nama.</li>
+                  <li><strong>Tujuan:</strong> Membuktikan <code>FirebaseAuthException</code> berhasil diterjemahkan menjadi pesan yang ramah pengguna.</li>
+                </ul>
+
+                <figure class="my-3 text-center">
+                  <img src="images/laprak10_checkpoint2b.png" alt="Screenshot 4 - Wajib Modul (Checkpoint 2b): Halaman Pengaturan Menampilkan Email Akun" class="img-fluid rounded shadow-sm" style="max-width: 340px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div class="screenshot-placeholder" style="display:none;">
+                    <div class="fw-bold mb-1">📸 SCREENSHOT 4 (Checkpoint 2b)</div>
+                    <small class="text-muted">Letakkan file <code>images/laprak10_checkpoint2b.png</code> untuk menampilkan halaman Pengaturan dengan email akun dan tombol Keluar.</small>
+                  </div>
+                  <figcaption class="step-img-caption">Gambar 4. Screenshot 4 — Wajib Modul (Checkpoint 2b): Halaman Pengaturan Menampilkan Email Akun</figcaption>
+                </figure>
+                <ul class="code-explain-list mb-3">
+                  <li><strong>Keterangan:</strong> Screenshot halaman Pengaturan yang menampilkan email akun yang sedang masuk dan tombol <strong>Keluar</strong>, lengkap dengan footer NIM dan Nama.</li>
+                  <li><strong>Tujuan:</strong> Membuktikan <code>currentEmail</code> terbaca dan fitur logout tersedia.</li>
+                </ul>
+
+                <figure class="my-3 text-center">
+                  <img src="images/laprak10_checkpoint2c.png" alt="Screenshot 5 - Wajib Modul (Checkpoint 2c): Firebase Console Authentication Users" class="img-fluid rounded shadow-sm" style="max-width: 620px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div class="screenshot-placeholder" style="display:none;">
+                    <div class="fw-bold mb-1">📸 SCREENSHOT 5 (Checkpoint 2c)</div>
+                    <small class="text-muted">Letakkan file <code>images/laprak10_checkpoint2c.png</code> untuk menampilkan Firebase Console → Authentication → Users berisi akun yang didaftarkan.</small>
+                  </div>
+                  <figcaption class="step-img-caption">Gambar 5. Screenshot 5 — Wajib Modul (Checkpoint 2c): Firebase Console → Authentication → Users</figcaption>
+                </figure>
+                <ul class="code-explain-list mb-0">
+                  <li><strong>Keterangan:</strong> Screenshot Firebase Console pada tab <strong>Users</strong> yang memperlihatkan akun hasil pendaftaran dari aplikasi (screenshot Console tidak memerlukan footer).</li>
+                  <li><strong>Tujuan:</strong> Membuktikan akun benar-benar tersimpan di Firebase Authentication.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- BAGIAN C -->
+            <div class="searchable-section">
+              <div class="bab-divider">BAGIAN C — Ikon, Izin, Signing, dan APK Rilis</div>
+
+              <div class="step-card">
+                <h5>Langkah C.1 – Nama Aplikasi dan Izin INTERNET</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Memberi nama aplikasi &ldquo;ResepKu&rdquo; dan menambahkan izin internet pada manifest utama.</p>
+                <p class="mb-1"><strong>Kode Program (<code>android/app/src/main/AndroidManifest.xml</code> – potongan):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-c1">Salin Kode</button>
+                  <div class="code-block" id="code-c1">&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;!-- Wajib untuk build rilis: akses dummyjson.com dan Firebase --&gt;
+    &lt;uses-permission android:name="android.permission.INTERNET"/&gt;
+
+    &lt;application
+        android:label="ResepKu"
+        android:name="${applicationName}"
+        android:icon="@mipmap/launcher_icon"&gt;
+        ...</div>
+                </div>
+                <p><strong>Catatan:</strong> Mode debug otomatis mendapat izin <code>INTERNET</code> dari manifest debug, sedangkan build rilis hanya memakai manifest utama. Tanpa baris ini, APK rilis selalu menampilkan &ldquo;Tidak ada koneksi internet&rdquo;.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah C.2 – Ikon Aplikasi</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Membuat ikon ResepKu untuk semua ukuran layar, termasuk <em>adaptive icon</em> Android 8+.</p>
+                <p class="mb-1"><strong>Instruksi:</strong> Menyalin <code>assets/icon/icon.png</code> (1024×1024) dan <code>icon_foreground.png</code>, lalu memasang package dan menambahkan konfigurasi di <code>pubspec.yaml</code> tepat di atas baris <code>flutter:</code>:</p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-c2">Salin Kode</button>
+                  <div class="code-block" id="code-c2">flutter pub add dev:flutter_launcher_icons
+
+# pubspec.yaml
+# Ikon aplikasi: jalankan `dart run flutter_launcher_icons` (Modul 10, Langkah C.2)
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#F4511E"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  adaptive_icon_foreground_inset: 0 # gambar foreground sudah memiliki ruang tepi
+
+# Lalu jalankan:
+dart run flutter_launcher_icons</div>
+                </div>
+                <p><strong>Hasil yang Diharapkan:</strong> Ikon untuk semua kepadatan layar dibuat otomatis dan <code>android:icon="@mipmap/launcher_icon"</code> terisi di manifest dengan latar oranye <code>#F4511E</code>.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah C.3 – Versi Aplikasi</h5>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-c3">Salin Kode</button>
+                  <div class="code-block" id="code-c3">version: 1.0.0+10</div>
+                </div>
+                <p><strong>Penjelasan:</strong> <code>1.0.0</code> menjadi <em>versionName</em> yang dilihat pengguna, sedangkan <code>10</code> menjadi <em>versionCode</em> yang wajib naik setiap kali aplikasi diperbarui.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah C.4 – Upload Keystore dan key.properties</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Membuat kunci rilis sebagai identitas pengembang untuk menandatangani APK.</p>
+                <p class="mb-1"><strong>Perintah (Windows PowerShell):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-c4a">Salin Kode</button>
+                  <div class="code-block" id="code-c4a">keytool -genkey -v -keystore $env:USERPROFILE\upload-keystore.jks `
+        -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 `
+        -alias upload</div>
+                </div>
+                <p class="mb-1"><strong>File <code>android/key.properties</code></strong> (nilai password disamarkan):</p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-c4b">Salin Kode</button>
+                  <div class="code-block" id="code-c4b">storePassword=&lt;password dari keytool&gt;
+keyPassword=&lt;password dari keytool&gt;
+keyAlias=upload
+storeFile=C:/Users/nama/upload-keystore.jks
+
+# .gitignore (root project)
+android/key.properties
+*.jks</div>
+                </div>
+                <p><strong>Catatan Keamanan:</strong> File <code>.jks</code> dan password-nya tidak di-<em>commit</em>, tidak dibagikan, dan disimpan cadangannya. Kehilangan kunci berarti harus mengajukan reset kunci untuk Play Store.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah C.5 – Signing di build.gradle.kts</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Membaca <code>key.properties</code> dan memakai kunci rilis pada <em>build type</em> <code>release</code>.</p>
+                <p class="mb-1"><strong>Kode Program (<code>android/app/build.gradle.kts</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-c5">Salin Kode</button>
+                  <div class="code-block" id="code-c5">import java.io.FileInputStream
+import java.util.Properties
+
+plugins {
+    // ... (biarkan seperti semula)
+}
+
+// Membaca android/key.properties (jika ada)
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    // ... namespace, compileSdk, defaultConfig (biarkan seperti semula)
+
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties.getProperty("keyAlias")
+            keyPassword = keystoreProperties.getProperty("keyPassword")
+            storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
+            storePassword = keystoreProperties.getProperty("storePassword")
+        }
+    }
+
+    buildTypes {
+        release {
+            // sebelumnya: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+}</div>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah C.6 – Build dan Pasang APK</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menghasilkan APK rilis per arsitektur dan memasangnya ke perangkat.</p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-c6">Salin Kode</button>
+                  <div class="code-block" id="code-c6">flutter build apk --split-per-abi
+
+# HP Android modern
+adb install build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+# Emulator x86_64
+adb install build/app/outputs/flutter-apk/app-x86_64-release.apk</div>
+                </div>
+                <p><strong>Hasil yang Diharapkan:</strong> Ikon dan nama <strong>ResepKu</strong> tampil di launcher, login berhasil, daftar resep termuat (izin <code>INTERNET</code> benar), dan favorit tersimpan.</p>
+              </div>
+
+              <!-- CHECKPOINT 3 -->
+              <div class="step-card">
+                <h5>CHECKPOINT 3 — Bukti Wajib Modul (APK Rilis)</h5>
+
+                <figure class="my-3 text-center">
+                  <img src="images/laprak10_checkpoint3a.png" alt="Screenshot 6 - Wajib Modul (Checkpoint 3a): Ikon ResepKu di Launcher" class="img-fluid rounded shadow-sm" style="max-width: 340px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div class="screenshot-placeholder" style="display:none;">
+                    <div class="fw-bold mb-1">📸 SCREENSHOT 6 (Checkpoint 3a)</div>
+                    <small class="text-muted">Letakkan file <code>images/laprak10_checkpoint3a.png</code> untuk menampilkan ikon ResepKu di launcher HP/emulator.</small>
+                  </div>
+                  <figcaption class="step-img-caption">Gambar 6. Screenshot 6 — Wajib Modul (Checkpoint 3a): Ikon ResepKu di Launcher</figcaption>
+                </figure>
+                <ul class="code-explain-list mb-3">
+                  <li><strong>Keterangan:</strong> Screenshot launcher HP/emulator yang menampilkan ikon <em>adaptive</em> ResepKu beserta namanya.</li>
+                  <li><strong>Tujuan:</strong> Membuktikan konfigurasi <code>flutter_launcher_icons</code> dan <code>android:label</code> berhasil.</li>
+                </ul>
+
+                <figure class="my-3 text-center">
+                  <img src="images/laprak10_checkpoint3b.png" alt="Screenshot 7 - Wajib Modul (Checkpoint 3b): HomePage dari APK Rilis" class="img-fluid rounded shadow-sm" style="max-width: 340px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div class="screenshot-placeholder" style="display:none;">
+                    <div class="fw-bold mb-1">📸 SCREENSHOT 7 (Checkpoint 3b)</div>
+                    <small class="text-muted">Letakkan file <code>images/laprak10_checkpoint3b.png</code> untuk menampilkan HomePage dari APK rilis dengan daftar resep termuat.</small>
+                  </div>
+                  <figcaption class="step-img-caption">Gambar 7. Screenshot 7 — Wajib Modul (Checkpoint 3b): HomePage dari APK Rilis</figcaption>
+                </figure>
+                <ul class="code-explain-list mb-0">
+                  <li><strong>Keterangan:</strong> Screenshot <code>HomePage</code> dari APK rilis (tanpa banner debug) dengan daftar resep dari server, lengkap dengan footer NIM dan Nama. File <code>app-arm64-v8a-release.apk</code> (atau <code>app-x86_64-release.apk</code>) diunggah ke iLearn.</li>
+                  <li><strong>Tujuan:</strong> Membuktikan APK rilis yang ditandatangani dapat dipasang dan memiliki akses internet.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- BAGIAN D -->
+            <div class="searchable-section">
+              <div class="bab-divider">BAGIAN D — Pengujian</div>
+
+              <div class="step-card">
+                <h5>Langkah D.1 – Membuat FakeAuthService</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menyediakan <code>AuthService</code> tiruan tanpa Firebase untuk widget test.</p>
+                <p class="mb-1"><strong>Kode Program (<code>test/fakes.dart</code> – tambahan):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-d1">Salin Kode</button>
+                  <div class="code-block" id="code-d1">import 'dart:async';
+import 'package:resepku/services/auth_service.dart';
+
+/// AuthService tiruan: tanpa Firebase. Password yang benar hanya [password].
+class FakeAuthService implements AuthService {
+  FakeAuthService({String? signedInAs, this.password = 'rahasia123'})
+      : _email = signedInAs;
+
+  final String password;
+  final _changes = StreamController&lt;String?&gt;.broadcast();
+  String? _email;
+
+  @override
+  Stream&lt;String?&gt; authStateChanges() async* {
+    yield _email; // status saat ini dikirim lebih dulu, seperti Firebase
+    yield* _changes.stream;
+  }
+
+  @override
+  String? get currentEmail =&gt; _email;
+
+  void _set(String? email) {
+    _email = email;
+    _changes.add(email);
+  }
+
+  @override
+  Future&lt;void&gt; signIn(String email, String password) async {
+    if (password != this.password) {
+      throw AuthException('Email atau password salah.');
+    }
+    _set(email);
+  }
+
+  @override
+  Future&lt;void&gt; register(String email, String password) async =&gt; _set(email);
+
+  @override
+  Future&lt;void&gt; signOut() async =&gt; _set(null);
+}</div>
+                </div>
+                <p><strong>Penjelasan Fungsi Kode:</strong> <code>async*</code> dengan <code>yield _email</code> mengirim status saat ini lebih dulu (seperti Firebase), lalu <code>yield*</code> meneruskan setiap perubahan dari <code>StreamController.broadcast()</code>.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah D.2 – Memperbarui Widget Test</h5>
+                <p class="mb-2"><strong>Tujuan:</strong> Menyuntikkan <code>FakeAuthService</code> ke <code>buildApp</code> dan menguji alur login.</p>
+                <p class="mb-1"><strong>Kode Program (<code>test/widget_test.dart</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-d2">Salin Kode</button>
+                  <div class="code-block" id="code-d2">import 'package:resepku/services/auth_service.dart';
+
+Widget buildApp(
+  http.Client client, {
+  MemoryFavoriteStore? store,
+  SettingsProvider? settings,
+  AuthService? auth,
+}) {
+  return MultiProvider(
+    providers: [
+      ChangeNotifierProvider(create: (context) =&gt; settings ?? SettingsProvider()),
+      ChangeNotifierProvider(
+        create: (context) =&gt;
+            FavoriteProvider(store ?? MemoryFavoriteStore())..load(),
+      ),
+      // Bawaan: user sudah login, sehingga AuthGate langsung ke HomePage
+      Provider&lt;AuthService&gt;(
+        create: (context) =&gt;
+            auth ?? FakeAuthService(signedInAs: 'mahasiswa@unand.ac.id'),
+      ),
+      Provider(create: (context) =&gt; RecipeService(client: client)),
+    ],
+    child: const ResepKuApp(),
+  );
+}
+
+  testWidgets('Belum login: LoginPage tampil, login berhasil membuka HomePage',
+      (tester) async {
+    usePhoneSize(tester);
+    await tester.pumpWidget(buildApp(okClient(), auth: FakeAuthService()));
+    await tester.pumpAndSettle();
+    expect(find.text('Masuk ke ResepKu'), findsOneWidget);
+
+    await tester.enterText(
+        find.widgetWithText(TextFormField, 'Email'), 'mahasiswa@unand.ac.id');
+    await tester.enterText(
+        find.widgetWithText(TextFormField, 'Password'), 'rahasia123');
+    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Masuk ke ResepKu'), findsNothing);
+    expect(find.byType(RecipeTile), findsNWidgets(3));
+  });
+
+  testWidgets('Password salah menampilkan pesan error', (tester) async {
+    usePhoneSize(tester);
+    await tester.pumpWidget(buildApp(okClient(), auth: FakeAuthService()));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+        find.widgetWithText(TextFormField, 'Email'), 'mahasiswa@unand.ac.id');
+    await tester.enterText(
+        find.widgetWithText(TextFormField, 'Password'), 'salah');
+    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Email atau password salah.'), findsOneWidget);
+    expect(find.byType(RecipeTile), findsNothing);
+  });</div>
+                </div>
+                <p><strong>Penjelasan Fungsi Kode:</strong> Tanpa parameter <code>auth</code>, <code>buildApp</code> memakai <code>FakeAuthService</code> yang sudah login sehingga seluruh test lama tetap berjalan tanpa perubahan.</p>
+              </div>
+
+              <div class="step-card">
+                <h5>Langkah D.3 – Unit Test Pesan Error</h5>
+                <p class="mb-1"><strong>Kode Program (<code>test/auth_service_test.dart</code>):</strong></p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-d3">Salin Kode</button>
+                  <div class="code-block" id="code-d3">// Unit test pemetaan kode error Firebase menjadi pesan untuk user.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:resepku/services/auth_service.dart';
+
+void main() {
+  test('kredensial salah tidak membocorkan apakah email terdaftar', () {
+    const expected = 'Email atau password salah.';
+    expect(FirebaseAuthService.messageFor('invalid-credential'), expected);
+    expect(FirebaseAuthService.messageFor('wrong-password'), expected);
+    expect(FirebaseAuthService.messageFor('user-not-found'), expected);
+  });
+
+  test('kode lain mendapat pesan masing-masing', () {
+    expect(FirebaseAuthService.messageFor('email-already-in-use'),
+        contains('sudah terdaftar'));
+    expect(FirebaseAuthService.messageFor('weak-password'),
+        contains('minimal 6'));
+    expect(FirebaseAuthService.messageFor('network-request-failed'),
+        'Tidak ada koneksi internet.');
+  });
+
+  test('kode yang tidak dikenal tetap menghasilkan pesan', () {
+    expect(FirebaseAuthService.messageFor('kode-baru'),
+        'Terjadi kesalahan (kode-baru).');
+  });
+}</div>
+                </div>
+                <p class="mb-2"><strong>Instruksi:</strong> Menjalankan analisis kode dan seluruh test:</p>
+                <div class="code-wrapper">
+                  <button type="button" class="copy-code-btn" data-copy-target="code-d3b">Salin Kode</button>
+                  <div class="code-block" id="code-d3b">flutter analyze
+flutter test</div>
+                </div>
+
+                <figure class="my-3 text-center">
+                  <img src="images/laprak10_flutter_test.png" alt="Screenshot 8 - Wajib Modul (Langkah D.3): Output flutter analyze dan flutter test" class="img-fluid rounded shadow-sm" style="max-width: 520px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div class="screenshot-placeholder" style="display:none;">
+                    <div class="fw-bold mb-1">📸 SCREENSHOT 8 (Langkah D.3)</div>
+                    <small class="text-muted">Letakkan file <code>images/laprak10_flutter_test.png</code> untuk menampilkan output <code>flutter analyze</code> (No issues found!) dan <code>flutter test</code> (All tests passed!).</small>
+                  </div>
+                  <figcaption class="step-img-caption">Gambar 8. Screenshot 8 — Wajib Modul (Langkah D.3): Output <code>flutter analyze</code> dan <code>flutter test</code></figcaption>
+                </figure>
+                <ul class="code-explain-list mb-0">
+                  <li><strong>Keterangan:</strong> Screenshot terminal VS Code yang memperlihatkan <code>flutter analyze</code> tanpa error dan <code>flutter test</code> dengan seluruh test lulus.</li>
+                  <li><strong>Tujuan:</strong> Membuktikan kode bebas error statis dan alur login teruji tanpa Firebase.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 6. HASIL DAN PEMBAHASAN ===== -->
+          <div id="hasil" class="searchable-section">
+            <h3>6. Hasil dan Pembahasan</h3>
+
+            <h4>6.1 Hasil Pengujian APK Rilis (Langkah D.4)</h4>
+            <p>
+              Berdasarkan pengujian seluruh skenario pada APK rilis <strong>ResepKu</strong> versi 1.0.0, diperoleh hasil sebagai berikut:
+            </p>
+
+            <div class="table-responsive my-3">
+              <table class="table arch-table mb-0">
+                <thead>
+                  <tr>
+                    <th style="width:7%;">No</th>
+                    <th style="width:36%;">Skenario</th>
+                    <th style="width:45%;">Hasil yang Diharapkan</th>
+                    <th style="width:12%;">Sesuai?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Buka aplikasi pertama kali</td>
+                    <td>Halaman Masuk tampil</td>
+                    <td><code>[✓]</code></td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Daftar akun baru</td>
+                    <td>HomePage tampil; akun muncul di Console</td>
+                    <td><code>[✓]</code></td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Tutup lalu buka lagi aplikasi</td>
+                    <td>Langsung HomePage (sesi tersimpan)</td>
+                    <td><code>[✓]</code></td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Keluar dari halaman Pengaturan</td>
+                    <td>Kembali ke halaman Masuk, tidak ada halaman lain di atasnya</td>
+                    <td><code>[✓]</code></td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>Masuk dengan password salah</td>
+                    <td>Pesan &ldquo;Email atau password salah.&rdquo;</td>
+                    <td><code>[✓]</code></td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td>Ketuk resep di list dan grid</td>
+                    <td>Foto beranimasi ke halaman detail</td>
+                    <td><code>[✓]</code></td>
+                  </tr>
+                  <tr>
+                    <td>7</td>
+                    <td>Mode pesawat, lalu buka aplikasi</td>
+                    <td>Favorit tetap tampil; daftar resep menampilkan error dengan tombol Coba lagi</td>
+                    <td><code>[✓]</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>6.2 Pembahasan Hasil Praktikum</h4>
+            <div class="step-card mb-0">
+              <ul class="code-explain-list mb-0">
+                <li><strong>Animasi Hero dan AnimatedSwitcher:</strong> Pemusatan tag di widget <code>RecipeHero</code> menjamin foto di list, grid, dan detail selalu memakai tag yang sama sehingga perpindahan halaman terasa mulus. <code>flightShuttleBuilder</code> mencegah foto kosong selama penerbangan karena yang diterbangkan adalah foto yang sudah termuat. Ikon hati kini berganti dengan efek skala berkat <code>ValueKey(isFavorite)</code>.</li>
+                <li><strong>Autentikasi Firebase:</strong> Penggunaan <code>AuthGate</code> berbasis <code>StreamBuilder</code> membuat navigasi login/logout berjalan otomatis tanpa <code>Navigator.push</code>. Sesi tersimpan oleh Firebase sehingga pengguna langsung masuk ke <code>HomePage</code> saat aplikasi dibuka kembali. Pesan error diterjemahkan ke bahasa Indonesia tanpa membocorkan apakah sebuah email terdaftar.</li>
+                <li><strong>APK Rilis:</strong> Penambahan izin <code>INTERNET</code> pada manifest utama terbukti krusial karena tanpa izin tersebut APK rilis tidak dapat memuat data, meskipun mode debug berjalan normal. Signing dengan <em>upload keystore</em>, ikon adaptif, dan versi <code>1.0.0+10</code> menghasilkan APK yang siap dibagikan.</li>
+                <li><strong>Pengujian Tanpa Firebase:</strong> Kontrak <code>AuthService</code> memungkinkan widget test memakai <code>FakeAuthService</code> sehingga alur login berhasil dan gagal dapat diuji tanpa internet, sementara test lama tetap lulus karena default <code>buildApp</code> sudah dalam keadaan login.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ===== 7. JAWABAN PERTANYAAN ANALISIS DAN LATIHAN ===== -->
+          <div id="analisis-latihan" class="searchable-section">
+            <h3>7. Jawaban Pertanyaan Analisis dan Latihan</h3>
+
+            <h4>7.1 Jawaban Pertanyaan Analisis</h4>
+
+            <div class="qa-box">
+              <h5>1. Mengapa tag Hero memakai id resep, dan apa yang terjadi jika semua foto memakai tag yang sama?</h5>
+              <p class="mb-0" style="text-align:left; font-size:0.95rem;">
+                Hero mencocokkan widget di halaman asal dan tujuan berdasarkan <code>tag</code>, sehingga tag harus unik untuk setiap resep agar Flutter tahu foto mana yang harus diterbangkan ke halaman detail. <code>id</code> resep dari API dipilih karena bersifat unik dan konsisten di list, grid, maupun detail. Jika semua foto memakai tag yang sama, satu halaman (misalnya HomePage yang menampilkan banyak resep) akan memiliki beberapa Hero dengan tag identik, sehingga Flutter melempar error &ldquo;There are multiple heroes that share the same tag within a subtree&rdquo; dan transisi gagal berjalan.
+              </p>
+            </div>
+
+            <div class="qa-box">
+              <h5>2. Hubungan penyimpanan Stream di initState pada AuthGate dengan aturan Future pada FutureBuilder (Pertemuan 11)</h5>
+              <p class="mb-0" style="text-align:left; font-size:0.95rem;">
+                Sama seperti <code>Future</code> pada <code>FutureBuilder</code> yang harus dibuat sekali di <code>initState</code> agar tidak mengirim request ulang setiap <code>build()</code>, <code>Stream</code> pada <code>StreamBuilder</code> juga harus disimpan di <code>initState</code>. Jika <code>authStateChanges()</code> dipanggil langsung di dalam <code>build()</code>, setiap build ulang (misalnya saat tema berubah) akan membuat stream baru, sehingga <code>StreamBuilder</code> berhenti berlangganan dari stream lama, kembali ke status <code>waiting</code>, menampilkan indikator loading sekejap, dan berpotensi menimbulkan langganan berlebih.
+              </p>
+            </div>
+
+            <div class="qa-box">
+              <h5>3. Mengapa invalid-credential untuk email tidak terdaftar maupun password salah lebih aman?</h5>
+              <p class="mb-0" style="text-align:left; font-size:0.95rem;">
+                Perilaku ini mencegah serangan <em>user enumeration</em>. Jika server membedakan pesan &ldquo;email tidak terdaftar&rdquo; dan &ldquo;password salah&rdquo;, penyerang dapat mencoba daftar email secara massal untuk mengetahui email mana yang memiliki akun, lalu memfokuskan serangan tebak password (<em>brute force</em>/<em>credential stuffing</em>) atau <em>phishing</em> ke akun yang terbukti ada. Dengan satu pesan umum &ldquo;Email atau password salah.&rdquo;, penyerang tidak memperoleh informasi tambahan dari percobaan login yang gagal.
+              </p>
+            </div>
+
+            <div class="qa-box">
+              <h5>4. Mengapa aplikasi normal saat flutter run, tetapi APK rilis tanpa izin INTERNET tidak dapat memuat data?</h5>
+              <p class="mb-0" style="text-align:left; font-size:0.95rem;">
+                Saat <code>flutter run</code> (mode debug/profile), Flutter menggabungkan manifest <code>src/debug/AndroidManifest.xml</code> yang sudah berisi izin <code>INTERNET</code> karena dibutuhkan untuk <em>hot reload</em> dan komunikasi dengan alat pengembang. Build rilis hanya memakai manifest utama <code>src/main/AndroidManifest.xml</code>. Jika izin tidak dideklarasikan di sana, sistem Android memblokir seluruh koneksi jaringan aplikasi sehingga request ke <code>dummyjson.com</code> dan Firebase gagal dan aplikasi menampilkan pesan &ldquo;Tidak ada koneksi internet&rdquo;.
+              </p>
+            </div>
+
+            <div class="qa-box">
+              <h5>5. Akibat favorit disimpan di SQLite saat dua akun bergantian login di HP yang sama, dan solusinya dengan Cloud Firestore</h5>
+              <p class="mb-0" style="text-align:left; font-size:0.95rem;">
+                Karena database SQLite <code>resepku.db</code> milik aplikasi di perangkat dan tidak terkait dengan akun, kedua akun akan berbagi daftar favorit yang sama: favorit akun A terlihat dan dapat dihapus oleh akun B, serta favorit tidak ikut berpindah jika pengguna login di HP lain. Cloud Firestore mengatasinya dengan menyimpan favorit di server pada path per pengguna, misalnya <code>users/{uid}/favorites/{recipeId}</code>, sehingga setiap akun hanya membaca datanya sendiri. Ditambah <em>Security Rules</em> yang membatasi akses hanya untuk <code>request.auth.uid == uid</code>, data antarakun terisolasi dan tersinkron di semua perangkat.
+              </p>
+            </div>
+
+            <!-- LATIHAN 1 -->
+            <h4>7.2 Jawaban Latihan 1 – Lupa Password</h4>
+            <div class="step-card">
+              <h5>a. Method sendPasswordReset pada AuthService, FirebaseAuthService, dan FakeAuthService</h5>
+              <div class="code-wrapper">
+                <button type="button" class="copy-code-btn" data-copy-target="code-lat1a">Salin Kode</button>
+                <div class="code-block" id="code-lat1a">// lib/services/auth_service.dart
+abstract interface class AuthService {
+  // ... method sebelumnya
+  Future&lt;void&gt; sendPasswordReset(String email);
+}
+
+// di dalam FirebaseAuthService
+  @override
+  Future&lt;void&gt; sendPasswordReset(String email) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(messageFor(e.code));
+    }
+  }
+
+// test/fakes.dart (di dalam FakeAuthService)
+  @override
+  Future&lt;void&gt; sendPasswordReset(String email) async {}</div>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <h5>b. Tombol &ldquo;Lupa password?&rdquo; di <code>lib/pages/login_page.dart</code></h5>
+              <div class="code-wrapper">
+                <button type="button" class="copy-code-btn" data-copy-target="code-lat1b">Salin Kode</button>
+                <div class="code-block" id="code-lat1b">  Future&lt;void&gt; _resetPassword() async {
+    final emailError = _validateEmail(_emailController.text);
+    if (emailError != null) {
+      setState(() =&gt; _error = emailError);
+      return;
+    }
+    // Diambil sebelum await agar context tidak dipakai setelah await
+    final auth = context.read&lt;AuthService&gt;();
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      await auth.sendPasswordReset(_emailController.text.trim());
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Jika email terdaftar, tautan reset sudah dikirim.'),
+        ),
+      );
+    } on AuthException catch (e) {
+      if (mounted) setState(() =&gt; _error = e.message);
+    } finally {
+      if (mounted) setState(() =&gt; _loading = false);
+    }
+  }
+
+                    // di dalam children Column, setelah TextFormField password
+                    if (!_isRegister)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: _loading ? null : _resetPassword,
+                          child: const Text('Lupa password?'),
+                        ),
+                      ),</div>
+              </div>
+              <ul class="code-explain-list mb-0">
+                <li>Tombol hanya ditampilkan pada mode masuk (<code>if (!_isRegister)</code>).</li>
+                <li>Format email diperiksa dengan <code>_validateEmail</code> sebelum request dikirim.</li>
+                <li><code>ScaffoldMessenger</code> diambil sebelum <code>await</code> sehingga SnackBar tetap aman ditampilkan. Pesan SnackBar sengaja umum agar tidak membocorkan apakah email terdaftar.</li>
+              </ul>
+
+              <figure class="my-3 text-center">
+                <img src="images/laprak10_latihan1.png" alt="Screenshot 9 - Wajib Modul (Latihan 1): SnackBar Tautan Reset Password Terkirim" class="img-fluid rounded shadow-sm" style="max-width: 340px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="screenshot-placeholder" style="display:none;">
+                  <div class="fw-bold mb-1">📸 SCREENSHOT 9 (Latihan 1)</div>
+                  <small class="text-muted">Letakkan file <code>images/laprak10_latihan1.png</code> untuk menampilkan tombol &ldquo;Lupa password?&rdquo; dan SnackBar &ldquo;Jika email terdaftar, tautan reset sudah dikirim.&rdquo;</small>
+                </div>
+                <figcaption class="step-img-caption">Gambar 9. Screenshot 9 — Wajib Modul (Latihan 1): SnackBar Tautan Reset Password Terkirim</figcaption>
+              </figure>
+              <ul class="code-explain-list mb-0">
+                <li><strong>Keterangan:</strong> Screenshot <code>LoginPage</code> setelah menekan &ldquo;Lupa password?&rdquo;, memperlihatkan SnackBar konfirmasi, lengkap dengan footer NIM dan Nama.</li>
+                <li><strong>Tujuan:</strong> Membuktikan email reset password berhasil dikirim melalui Firebase Authentication.</li>
+              </ul>
+            </div>
+
+            <!-- LATIHAN 2 -->
+            <h4>7.3 Jawaban Latihan 2 – Ketuk Dua Kali untuk Favorit</h4>
+            <div class="step-card">
+              <h5>a. DetailPage dengan AnimationController dan GestureDetector (<code>lib/pages/detail_page.dart</code>)</h5>
+              <div class="code-wrapper">
+                <button type="button" class="copy-code-btn" data-copy-target="code-lat2">Salin Kode</button>
+                <div class="code-block" id="code-lat2">class DetailPage extends StatefulWidget {
+  const DetailPage({super.key, required this.recipe});
+
+  final Recipe recipe;
+
+  @override
+  State&lt;DetailPage&gt; createState() =&gt; _DetailPageState();
+}
+
+class _DetailPageState extends State&lt;DetailPage&gt;
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _heartController = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
+
+  // 0 -&gt; 1,2 dengan efek pegas
+  late final Animation&lt;double&gt; _heartScale = Tween&lt;double&gt;(begin: 0, end: 1.2)
+      .animate(CurvedAnimation(
+        parent: _heartController,
+        curve: Curves.elasticOut,
+      ));
+
+  @override
+  void dispose() {
+    _heartController.dispose();
+    super.dispose();
+  }
+
+  void _onDoubleTap() {
+    final favorite = context.read&lt;FavoriteProvider&gt;();
+    // Ketuk dua kali hanya MENAMBAH favorit, tidak menghapus
+    if (!favorite.isFavorite(widget.recipe)) {
+      favorite.toggle(widget.recipe);
+    }
+    _heartController.forward(from: 0).then((_) {
+      if (mounted) _heartController.reverse();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final recipe = widget.recipe;
+    // ...
+          GestureDetector(
+            onDoubleTap: _onDoubleTap,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                RecipeHero(
+                  recipeId: recipe.id,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: AspectRatio(
+                      aspectRatio: 16 / 9,
+                      child: RecipeImage(url: recipe.image),
+                    ),
+                  ),
+                ),
+                // Hati putih besar yang "meletup" di tengah foto
+                ScaleTransition(
+                  scale: _heartScale,
+                  child: const Icon(
+                    Icons.favorite,
+                    size: 96,
+                    color: Colors.white,
+                    shadows: [Shadow(blurRadius: 12, color: Colors.black45)],
+                  ),
+                ),
+              ],
+            ),
+          ),
+    // ...
+  }
+}</div>
+              </div>
+              <ul class="code-explain-list mb-0">
+                <li><code>SingleTickerProviderStateMixin</code> menyediakan <em>ticker</em> untuk <code>AnimationController</code> berdurasi 700 ms, dan controller di-<em>dispose</em> agar tidak bocor.</li>
+                <li><code>Tween(0 → 1,2)</code> dengan <code>Curves.elasticOut</code> menghasilkan efek &ldquo;meletup&rdquo; yang sedikit melewati ukuran normal lalu memantul.</li>
+                <li><code>GestureDetector(onDoubleTap: ...)</code> dan <code>Stack</code> membungkus <code>RecipeHero</code> sehingga hati tampil di tengah foto; ketuk dua kali hanya menambahkan favorit, seperti aplikasi media sosial.</li>
+              </ul>
+
+              <figure class="my-3 text-center">
+                <img src="images/laprak10_latihan2a.png" alt="Screenshot 10 - Wajib Modul (Latihan 2a): Animasi Hati Meletup saat Ketuk Dua Kali" class="img-fluid rounded shadow-sm" style="max-width: 340px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="screenshot-placeholder" style="display:none;">
+                  <div class="fw-bold mb-1">📸 SCREENSHOT 10 (Latihan 2a)</div>
+                  <small class="text-muted">Letakkan file <code>images/laprak10_latihan2a.png</code> untuk menampilkan hati putih besar yang meletup di atas foto resep.</small>
+                </div>
+                <figcaption class="step-img-caption">Gambar 10. Screenshot 10 — Wajib Modul (Latihan 2a): Animasi Hati Meletup saat Ketuk Dua Kali</figcaption>
+              </figure>
+
+              <figure class="my-3 text-center">
+                <img src="images/laprak10_latihan2b.png" alt="Screenshot 11 - Wajib Modul (Latihan 2b): Resep Bertambah ke Favorit" class="img-fluid rounded shadow-sm" style="max-width: 340px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="screenshot-placeholder" style="display:none;">
+                  <div class="fw-bold mb-1">📸 SCREENSHOT 11 (Latihan 2b)</div>
+                  <small class="text-muted">Letakkan file <code>images/laprak10_latihan2b.png</code> untuk menampilkan resep yang sudah bertanda favorit setelah ketuk dua kali.</small>
+                </div>
+                <figcaption class="step-img-caption">Gambar 11. Screenshot 11 — Wajib Modul (Latihan 2b): Resep Bertambah ke Favorit</figcaption>
+              </figure>
+              <ul class="code-explain-list mb-0">
+                <li><strong>Keterangan:</strong> Screenshot <code>DetailPage</code> saat animasi hati berjalan dan setelah selesai dengan ikon favorit aktif/badge bertambah, lengkap dengan footer NIM dan Nama.</li>
+                <li><strong>Tujuan:</strong> Membuktikan <em>explicit animation</em> dan gestur ketuk dua kali berfungsi menambah favorit.</li>
+              </ul>
+            </div>
+
+            <!-- LATIHAN 3 -->
+            <h4>7.4 Jawaban Latihan 3 (Bonus) – Favorit per Akun dengan Cloud Firestore</h4>
+            <div class="step-card">
+              <h5>a. FirestoreFavoriteStore (<code>lib/data/firestore_favorite_store.dart</code>)</h5>
+              <div class="code-wrapper">
+                <button type="button" class="copy-code-btn" data-copy-target="code-lat3a">Salin Kode</button>
+                <div class="code-block" id="code-lat3a">// flutter pub add cloud_firestore
+import 'dart:convert';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:resepku/data/favorite_database.dart';
+import 'package:resepku/models/favorite.dart';
+import 'package:resepku/models/recipe.dart';
+
+/// Favorit disimpan di users/{uid}/favorites/{recipeId}, sehingga mengikuti akun.
+class FirestoreFavoriteStore implements FavoriteStore {
+  FirestoreFavoriteStore({FirebaseFirestore? firestore, FirebaseAuth? auth})
+      : _db = firestore ?? FirebaseFirestore.instance,
+        _auth = auth ?? FirebaseAuth.instance;
+
+  final FirebaseFirestore _db;
+  final FirebaseAuth _auth;
+
+  CollectionReference&lt;Map&lt;String, dynamic&gt;&gt; get _favorites {
+    final uid = _auth.currentUser!.uid;
+    return _db.collection('users').doc(uid).collection('favorites');
+  }
+
+  @override
+  Future&lt;List&lt;Favorite&gt;&gt; getAll() async {
+    final snap = await _favorites.orderBy('saved_at', descending: true).get();
+    return snap.docs.map((doc) {
+      final data = doc.data();
+      return Favorite(
+        recipe: Recipe.fromJson(
+            jsonDecode(data['data'] as String) as Map&lt;String, dynamic&gt;),
+        note: data['note'] as String? ?? '',
+        savedAt: DateTime.fromMillisecondsSinceEpoch(data['saved_at'] as int),
+      );
+    }).toList();
+  }
+
+  @override
+  Future&lt;void&gt; insert(Favorite favorite) =&gt;
+      _favorites.doc('${favorite.recipe.id}').set(favorite.toMap());
+
+  @override
+  Future&lt;void&gt; updateNote(int id, String note) =&gt;
+      _favorites.doc('$id').update({'note': note});
+
+  @override
+  Future&lt;void&gt; delete(int id) =&gt; _favorites.doc('$id').delete();
+
+  @override
+  Future&lt;void&gt; deleteAll() async {
+    final snap = await _favorites.get();
+    final batch = _db.batch();
+    for (final doc in snap.docs) {
+      batch.delete(doc.reference);
+    }
+    await batch.commit();
+  }
+}</div>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <h5>b. Memuat Ulang Favorit Saat Akun Berganti dan Security Rules</h5>
+              <div class="code-wrapper">
+                <button type="button" class="copy-code-btn" data-copy-target="code-lat3b">Salin Kode</button>
+                <div class="code-block" id="code-lat3b">// lib/main.dart
+  final favorites = FavoriteProvider(FirestoreFavoriteStore());
+
+// lib/pages/auth_gate.dart (di builder StreamBuilder)
+        final email = snapshot.data;
+        if (email == null) return const LoginPage();
+        // Muat favorit milik akun yang baru masuk
+        return _FavoritesLoader(key: ValueKey(email), child: const HomePage());
+
+class _FavoritesLoader extends StatefulWidget {
+  const _FavoritesLoader({super.key, required this.child});
+  final Widget child;
+
+  @override
+  State&lt;_FavoritesLoader&gt; createState() =&gt; _FavoritesLoaderState();
+}
+
+class _FavoritesLoaderState extends State&lt;_FavoritesLoader&gt; {
+  @override
+  void initState() {
+    super.initState();
+    context.read&lt;FavoriteProvider&gt;().load();
+  }
+
+  @override
+  Widget build(BuildContext context) =&gt; widget.child;
+}
+
+// Firestore Security Rules (Firebase Console → Firestore → Rules)
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/favorites/{recipeId} {
+      // Setiap user hanya dapat membaca dan menulis datanya sendiri
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}</div>
+              </div>
+              <ul class="code-explain-list mb-0">
+                <li><code>FirestoreFavoriteStore</code> mengimplementasikan kontrak <code>FavoriteStore</code> yang sama, sehingga <code>FavoriteProvider</code> dan seluruh widget tidak perlu diubah.</li>
+                <li><code>uid</code> diambil dari <code>FirebaseAuth.instance.currentUser!.uid</code>; <code>ValueKey(email)</code> pada <code>_FavoritesLoader</code> memaksa favorit dimuat ulang setiap kali akun berganti.</li>
+                <li><em>Security Rules</em> memastikan pengguna hanya dapat mengakses dokumen di bawah <code>users/{uid}</code> miliknya.</li>
+              </ul>
+
+              <figure class="my-3 text-center">
+                <img src="images/laprak10_latihan3.png" alt="Screenshot 12 - Wajib Modul (Latihan 3 Bonus): Favorit Berbeda untuk Dua Akun" class="img-fluid rounded shadow-sm" style="max-width: 520px; border: 1px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="screenshot-placeholder" style="display:none;">
+                  <div class="fw-bold mb-1">📸 SCREENSHOT 12 (Latihan 3 Bonus)</div>
+                  <small class="text-muted">Letakkan file <code>images/laprak10_latihan3.png</code> untuk menampilkan halaman Favorit dua akun berbeda pada HP yang sama atau data di Firestore Console.</small>
+                </div>
+                <figcaption class="step-img-caption">Gambar 12. Screenshot 12 — Wajib Modul (Latihan 3 Bonus): Favorit Berbeda untuk Dua Akun</figcaption>
+              </figure>
+              <ul class="code-explain-list mb-0">
+                <li><strong>Keterangan:</strong> Screenshot halaman Favorit dari dua akun yang login bergantian di HP yang sama dengan isi favorit berbeda, lengkap dengan footer NIM dan Nama.</li>
+                <li><strong>Tujuan:</strong> Membuktikan favorit tersimpan per akun di Cloud Firestore.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ===== 8. KESIMPULAN ===== -->
+          <div id="kesimpulan" class="searchable-section">
+            <h3>8. Kesimpulan</h3>
+            <div class="bab-divider">Hasil &amp; Kesimpulan Praktikum</div>
+            <p class="mb-2">Berdasarkan hasil pelaksanaan Praktikum Modul 10 mengenai Animasi, Firebase Authentication, dan APK Rilis pada aplikasi <strong>ResepKu</strong>, dapat disimpulkan beberapa hal sebagai berikut:</p>
+            <div class="kesimpulan-box">
+              <ul style="padding-left:20px; margin:0;">
+                <li>
+                  <em>Hero animation</em> dengan tag terpusat pada <code>RecipeHero</code> serta <code>AnimatedSwitcher</code> berbasis <code>ValueKey</code> berhasil membuat perpindahan halaman dan perubahan status favorit terasa hidup, sedangkan <em>explicit animation</em> dengan <code>AnimationController</code> dan <code>GestureDetector</code> menghadirkan interaksi ketuk dua kali yang intuitif.
+                </li>
+                <li>
+                  Firebase Authentication yang dihubungkan melalui FlutterFire CLI menyediakan pendaftaran, login, sesi tersimpan, logout, dan reset password tanpa server sendiri. <code>AuthGate</code> berbasis <code>StreamBuilder</code> mengatur halaman secara otomatis sesuai status login.
+                </li>
+                <li>
+                  Pemisahan kontrak <code>AuthService</code> dari implementasi <code>FirebaseAuthService</code> memungkinkan alur login diuji dengan <code>FakeAuthService</code> tanpa internet maupun akun Firebase, sehingga <code>flutter analyze</code> dan <code>flutter test</code> tetap lulus.
+                </li>
+                <li>
+                  APK rilis ResepKu versi 1.0.0 berhasil dibangun dengan ikon adaptif, nama aplikasi, izin <code>INTERNET</code> pada manifest utama, dan tanda tangan <em>upload keystore</em>, sehingga aplikasi siap dipasang di perangkat Android mana pun sebagai penutup rangkaian praktikum.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div><!-- /report-body -->
+
+        <!-- ===== TAUTAN KARTU REPOSITORY GITHUB ===== -->
+        <div class="row g-3 mt-4 justify-content-center">
+          <div class="col-md-6">
+            <div class="p-3 rounded-4 text-center h-100 d-flex flex-column justify-content-between"
+                 style="background: linear-gradient(135deg, #0d1117, #161b22); border: 1px solid #30363d;">
+              <div>
+                <div style="font-size:1.8rem; margin-bottom:8px;">🐙</div>
+                <div class="fw-bold text-white mb-1" style="font-size:0.95rem;">GitHub Repository</div>
+                <div style="color:#8b949e; font-size:0.82rem; margin-bottom:12px;">
+                  Kode sumber lengkap Aplikasi ResepKu (2411532004_KelasA_AppMob_ResepKu)
+                </div>
+              </div>
+              <a href="https://github.com/AhmadZahran1011/2411532004_KelasA_AppMob_ResepKu/tree/praktikum10"
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn btn-sm w-100 fw-bold py-2"
+                 style="background:#238636; color:#fff; border-radius:8px; text-decoration:none; font-size:0.85rem;">
+                Buka GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="#top" class="btn btn-outline-primary px-4 py-2 rounded-pill">
+            ↑ Kembali ke Atas Halaman
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="py-4 ocean-footer text-white" style="background-color: #013a63;">
+  <div class="container">
+    <div class="row align-items-start text-center text-md-start">
+      <div class="col-md-4 mb-4 text-center">
+        <h5 class="fw-bold mb-1">Ahmad Zahran</h5>
+        <small>Website Portofolio &amp; Laporan Praktikum Mobile</small>
+      </div>
+      <div class="col-md-4 mb-4 text-center">
+        <h5 class="fw-bold mb-3">Social</h5>
+        <a href="https://www.instagram.com/ahmad_zahran1011/" target="_blank" rel="noopener noreferrer" class="text-white mx-2 text-decoration-none">Instagram</a>
+        <a href="mailto:zahranahmad91@gmail.com" class="text-white mx-2 text-decoration-none">Email</a>
+        <a href="https://github.com/AhmadZahran1011" target="_blank" rel="noopener noreferrer" class="text-white mx-2 text-decoration-none">GitHub</a>
+      </div>
+      <div class="col-md-4 mb-4 text-center">
+        <h5 class="text-uppercase mb-3 fw-bold">Navigasi Laporan</h5>
+        <ul class="list-unstyled footer-menu mb-0">
+          <li><a href="#tujuan" class="text-white text-decoration-none">Judul &amp; Tujuan Praktikum</a></li>
+          <li><a href="#dasar-teori" class="text-white text-decoration-none">Dasar Teori</a></li>
+          <li><a href="#alat-bahan" class="text-white text-decoration-none">Alat dan Bahan</a></li>
+          <li><a href="#langkah" class="text-white text-decoration-none">Langkah &amp; Kode Program</a></li>
+          <li><a href="#hasil" class="text-white text-decoration-none">Hasil &amp; Pengujian</a></li>
+          <li><a href="#analisis-latihan" class="text-white text-decoration-none">Analisis &amp; Latihan</a></li>
+          <li><a href="#kesimpulan" class="text-white text-decoration-none">Kesimpulan</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-light">
+    <div class="text-center small mt-2">
+      © <span id="yearNow"></span> Ahmad Zahran — All Rights Reserved
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+  // Smooth scroll & active pill highlight
+  document.querySelectorAll('.laporan-nav-pills .nav-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.laporan-nav-pills .nav-link').forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  const sections = document.querySelectorAll('#tujuan,#dasar-teori,#alat-bahan,#langkah,#hasil,#analisis-latihan,#kesimpulan');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 140) current = s.id;
+    });
+    if (current) {
+      document.querySelectorAll('.laporan-nav-pills .nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+      });
+    }
+  });
+
+  // Tombol Salin Kode dengan fallback execCommand('copy')
+  function copyTextSafe(text, btn) {
+    const done = () => {
+      const original = btn.textContent;
+      btn.textContent = 'Tersalin ✓';
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, callback) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+    callback();
+  }
+
+  document.querySelectorAll('.copy-code-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-copy-target');
+      const codeEl = document.getElementById(targetId);
+      if (codeEl) copyTextSafe(codeEl.textContent, btn);
+    });
+  });
+
+  // Fitur Pencarian Cepat di Navbar
+  const searchForm = document.getElementById('searchForm');
+  const searchInput = document.getElementById('searchInput');
+  const searchStatus = document.getElementById('searchStatus');
+
+  function filterReport(query) {
+    const q = query.trim().toLowerCase();
+    const blocks = document.querySelectorAll('.searchable-section');
+    let matchCount = 0;
+    blocks.forEach(b => {
+      if (!q || b.textContent.toLowerCase().includes(q)) {
+        b.style.display = '';
+        matchCount++;
+      } else {
+        b.style.display = 'none';
+      }
+    });
+    if (q) {
+      searchStatus.classList.remove('d-none');
+      searchStatus.textContent = 'Menampilkan ' + matchCount + ' bagian yang cocok dengan kata kunci "' + query.trim() + '". Kosongkan kolom pencarian untuk menampilkan seluruh laporan.';
+    } else {
+      searchStatus.classList.add('d-none');
+    }
+  }
+
+  searchForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    filterReport(searchInput.value);
+  });
+  searchInput.addEventListener('input', function() {
+    filterReport(this.value);
+  });
+</script>
+</body>
+</html>

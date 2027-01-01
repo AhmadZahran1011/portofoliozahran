@@ -1,145 +1,229 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact - Ahmad Zahran</title>
+  <title>Kontak — Ahmad Zahran</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="custom.css" rel="stylesheet">
+  <link href="assets/css/site.css" rel="stylesheet">
 </head>
 
-<body>
+<body id="top">
 
 <!-- ========== NAVBAR ========== -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white py-3 sticky-top shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-light py-3 sticky-top shadow-sm">
   <div class="container">
-    <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="#">
-      <img src="images/logo.png" alt="Logo"
-           style="height: 40px; width: 40px; object-fit: cover;" class="me-2">
+    <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="index.html">
+      <img src="images/logo.png" alt="Logo Ahmad Zahran"
+           style="height: 40px; width: 40px; object-fit: cover; border-radius: 10px;" class="me-2">
       Ahmad Zahran
     </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
         <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
         <li class="nav-item"><a class="nav-link active" href="kontak.html">Kontak</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <a href="portofolio.html" class="btn btn-primary btn-sm px-3 py-2 rounded-pill fw-semibold">
+            Portofolio →
+          </a>
+        </li>
       </ul>
-      <form class="d-flex ms-3" role="search">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
     </div>
   </div>
 </nav>
 
+<!-- ========== HERO KONTAK ========== -->
+<header class="az-hero az-hero-compact text-center">
+  <span class="az-blob" style="width:360px;height:360px;right:-100px;top:-100px;"></span>
+  <span class="az-blob" style="width:220px;height:220px;left:-60px;bottom:10px;animation-delay:-3s;"></span>
+  <div class="container position-relative">
+    <div class="az-hero-pill mb-3">
+      <span class="az-dot-live"></span>
+      Mari Terhubung
+    </div>
+    <h1 class="az-hero-title mb-2">Hubungi <span class="az-grad-text">Saya</span></h1>
+    <p class="mb-0 mx-auto" style="color: #d8f3ff; max-width: 560px;">
+      Punya pertanyaan, kolaborasi proyek, atau sekadar ingin menyapa? Kirim pesan melalui form di bawah ini.
+    </p>
+  </div>
+  <div class="az-hero-wave">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path fill="#f4f9fc" d="M0,48 C240,95 480,0 720,42 C960,84 1200,15 1440,52 L1440,90 L0,90 Z"></path>
+    </svg>
+  </div>
+</header>
+
 <!-- ========== KONTAK SECTION ========== -->
-<div class="container-fluid kontak">
+<section class="py-5">
   <div class="container">
-    <div class="row align-items-start">
+    <div class="row g-4 align-items-stretch">
 
       <!-- LEFT: Form -->
-      <div class="col-md-6">
-        <h3 class="mb-3 fw-bold text-white">SEND ME A MESSAGE</h3>
+      <div class="col-lg-6 az-card-anim">
+        <div class="az-form-card h-100">
+          <h4 class="fw-bold mb-1" style="color: var(--ocean-dark);">✉️ Kirim Pesan</h4>
+          <p class="text-muted small mb-4">Isi data dengan lengkap agar saya dapat membalas pesan Anda.</p>
 
-        <form>
-          <input type="text" class="form-control mb-3" placeholder="Your Name">
-          <input type="email" class="form-control mb-3" placeholder="Email Address">
-          <input type="text" class="form-control mb-3" placeholder="Telephone Number">
-          <textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
+          <form id="contactForm" novalidate>
+            <div class="mb-3">
+              <label for="cName" class="form-label small fw-semibold">Nama Lengkap</label>
+              <input type="text" id="cName" class="form-control" placeholder="Masukkan nama Anda" required>
+            </div>
+            <div class="mb-3">
+              <label for="cEmail" class="form-label small fw-semibold">Alamat Email</label>
+              <input type="email" id="cEmail" class="form-control" placeholder="nama@email.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="cPhone" class="form-label small fw-semibold">Nomor Telepon</label>
+              <input type="tel" id="cPhone" class="form-control" placeholder="08xx-xxxx-xxxx">
+            </div>
+            <div class="mb-3">
+              <label for="cMsg" class="form-label small fw-semibold">Pesan</label>
+              <textarea id="cMsg" class="form-control" rows="4" placeholder="Tulis pesan Anda di sini..." required></textarea>
+            </div>
 
-          <p class="mb-2 text-white">Apakah ingin menerima balasan:</p>
+            <div class="mb-4">
+              <span class="small fw-semibold d-block mb-2">Apakah ingin menerima balasan?</span>
+              <div class="d-flex gap-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="replyPref" id="checkYes" value="ya" checked>
+                  <label class="form-check-label" for="checkYes">Ya, balas via email</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="replyPref" id="checkNo" value="tidak">
+                  <label class="form-check-label" for="checkNo">Tidak perlu</label>
+                </div>
+              </div>
+            </div>
 
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="checkYes">
-            <label class="form-check-label text-white" for="checkYes">Ya</label>
-          </div>
-          <div class="form-check mb-3">
-            <input class="form-check-input" type="checkbox" id="checkNo" checked>
-            <label class="form-check-label text-white" for="checkNo">Tidak</label>
-          </div>
-
-          <button type="submit" class="btn btn-primary px-4 py-2 rounded-3">
-            SEND MESSAGE
-          </button>
-        </form>
+            <button type="submit" class="btn btn-primary w-100 py-2 rounded-3 fw-bold">
+              Kirim Pesan →
+            </button>
+          </form>
+        </div>
       </div>
 
       <!-- RIGHT: Contact Info + Map -->
-      <div class="col-md-6">
-        <div class="bg-white rounded-4 shadow mt-5 p-4 mb-5">
+      <div class="col-lg-6 az-card-anim">
+        <div class="az-form-card h-100 d-flex flex-column">
+          <h4 class="fw-bold mb-1" style="color: var(--ocean-dark);">📍 Informasi Kontak</h4>
+          <p class="text-muted small mb-4">Anda juga dapat menghubungi saya langsung melalui kanal berikut.</p>
 
-          <h4 class="fw-bold mb-3">Contact Information</h4>
+          <div class="az-info-row">
+            <div class="az-info-icon">📍</div>
+            <div>
+              <div class="fw-semibold small text-muted">Alamat</div>
+              <div class="fw-medium">Padang, Sumatera Barat, Indonesia</div>
+            </div>
+          </div>
 
-          <p><strong>Address:</strong><br>Padang, Sumatera Barat.</p>
-          <p><strong>Phone:</strong><br>+62 823-7377-9282</p>
-          <p><strong>Email:</strong><br>zahranahmad91@gmail.com</p>
-          <p><strong>Social Media:</strong><br>
-            <a href="https://www.instagram.com/ahmad_zahran1011/">Instagram</a>
-          </p>
+          <div class="az-info-row">
+            <div class="az-info-icon">📞</div>
+            <div>
+              <div class="fw-semibold small text-muted">Telepon</div>
+              <a href="tel:+6282373779282" class="text-decoration-none fw-medium text-dark">+62 823-7377-9282</a>
+            </div>
+          </div>
 
-          <div class="mt-4">
+          <div class="az-info-row">
+            <div class="az-info-icon">📧</div>
+            <div>
+              <div class="fw-semibold small text-muted">Email</div>
+              <a href="mailto:zahranahmad91@gmail.com" class="text-decoration-none fw-medium text-dark">zahranahmad91@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="az-info-row">
+            <div class="az-info-icon">🌐</div>
+            <div>
+              <div class="fw-semibold small text-muted">Media Sosial</div>
+              <div class="d-flex gap-3">
+                <a href="https://www.instagram.com/ahmad_zahran1011/" target="_blank" rel="noopener noreferrer" class="fw-semibold text-primary text-decoration-none">Instagram</a>
+                <a href="https://github.com/AhmadZahran1011" target="_blank" rel="noopener noreferrer" class="fw-semibold text-primary text-decoration-none">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-auto pt-3">
             <iframe
+              title="Lokasi Padang, Sumatera Barat"
               src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d997.3249859762878!2d100.45035746506326!3d-0.9236095162827138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sid!2sid!4v1765502788656!5m2!1sid!2sid"
               width="100%"
-              height="300"
-              style="border:0;"
+              height="240"
+              style="border:0; border-radius: 14px;"
               allowfullscreen=""
               loading="lazy">
             </iframe>
           </div>
-
         </div>
       </div>
 
     </div>
   </div>
-</div>
+</section>
 
 <!-- ========== FOOTER ========== -->
-<footer class="py-4 ocean-footer text-white">
+<footer class="ocean-footer text-white">
   <div class="container">
-
-    <div class="row align-items-start text-center text-md-start">
-      <div class="col-md-4 mb-4 text-center">
+    <div class="row align-items-start text-center text-md-start g-4">
+      <div class="col-md-4 text-center text-md-start">
         <h5 class="fw-bold mb-1">Ahmad Zahran</h5>
-        <small>Website Portofolio & Informasi Pribadi</small>
+        <small style="color: #caf0f8;">Website Portofolio &amp; Dokumentasi Praktikum Informatika</small>
       </div>
 
-      <div class="col-md-4 mb-4 text-center">
+      <div class="col-md-4 text-center">
         <h5 class="fw-bold mb-3">Social</h5>
-        <a href="https://www.instagram.com/ahmad_zahran1011/" class="text-white mx-2">Instagram</a>
-        <a href="mailto:zahranahmad91@gmail.com" class="text-white mx-2">Email</a>
-        <a href="kontak.html" class="text-white mx-2">Kontak</a>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="https://www.instagram.com/ahmad_zahran1011/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="mailto:zahranahmad91@gmail.com">Email</a>
+          <a href="https://github.com/AhmadZahran1011" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
       </div>
 
-      <div class="col-md-4 mb-4 text-center">
+      <div class="col-md-4 text-center text-md-end">
         <h5 class="text-uppercase mb-3 fw-bold">Menu</h5>
-        <ul class="list-unstyled footer-menu">
+        <ul class="list-unstyled footer-menu mb-0">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="portofolio.html">Portofolio</a></li>
-          <li><a href="kontak.html">Contact</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
         </ul>
       </div>
     </div>
 
-    <hr class="border-light">
-    <div class="text-center small mt-2">
+    <hr class="border-light opacity-25 my-4">
+    <div class="text-center small" style="color: #caf0f8;">
       © <span id="year4"></span> Ahmad Zahran — All Rights Reserved
     </div>
-
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/site.js"></script>
 <script>
   document.getElementById('year4').textContent = new Date().getFullYear();
+
+  // Validasi form kontak + notifikasi toast
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('cName').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const msg = document.getElementById('cMsg').value.trim();
+    if (!name || !email || !msg) {
+      if (window.azToast) window.azToast('Harap lengkapi Nama, Email, dan Pesan terlebih dahulu.');
+      return;
+    }
+    if (window.azToast) window.azToast('Terima kasih ' + name + ', pesan Anda telah dicatat ✓');
+    this.reset();
+  });
 </script>
 </body>
 </html>

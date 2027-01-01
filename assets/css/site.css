@@ -1,0 +1,252 @@
+/* =========================================================
+   SITE.CSS — Lapisan UI/UX & animasi bersama (semua halaman)
+   Tema: Biru & Putih · Ahmad Zahran
+========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --az-navy: #012a4a;
+  --az-dark: #013a63;
+  --az-primary: #0077b6;
+  --az-accent: #0096c7;
+  --az-sky: #00b4d8;
+  --az-ice: #90e0ef;
+  --az-soft: #e7f5ff;
+  --az-white: #ffffff;
+  --az-text: #1b263b;
+  --az-muted: #5c677d;
+  --az-radius: 18px;
+  --az-shadow: 0 10px 30px rgba(1, 58, 99, 0.10);
+  --az-shadow-lg: 0 22px 50px rgba(1, 58, 99, 0.18);
+  --az-grad: linear-gradient(135deg, #013a63 0%, #0077b6 50%, #00b4d8 100%);
+  --az-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+::selection { background: var(--az-accent); color: #fff; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #eef7fd; }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--az-accent), var(--az-primary)); border-radius: 20px; border: 2px solid #eef7fd; }
+
+/* Fokus aksesibel */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(0, 150, 199, .55);
+  outline-offset: 2px;
+}
+
+/* ---------- Page loader ---------- */
+#az-loader {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 18px;
+  background: radial-gradient(circle at 30% 20%, #e7f5ff, #ffffff 60%);
+  transition: opacity .6s var(--az-ease), visibility .6s;
+}
+#az-loader.hide { opacity: 0; visibility: hidden; }
+.az-loader-ring {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 5px solid #d6ecfa; border-top-color: var(--az-primary); border-right-color: var(--az-sky);
+  animation: az-spin .9s linear infinite;
+}
+.az-loader-text { font-weight: 700; letter-spacing: 3px; color: var(--az-dark); font-size: .9rem; }
+.az-loader-text span { display: inline-block; animation: az-wave 1.2s ease-in-out infinite; }
+
+/* ---------- Scroll progress ---------- */
+#az-progress {
+  position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 9999;
+  background: linear-gradient(90deg, var(--az-primary), var(--az-sky), var(--az-ice));
+  box-shadow: 0 0 12px rgba(0, 180, 216, .7);
+  border-radius: 0 4px 4px 0;
+}
+
+/* ---------- Navbar ---------- */
+.navbar.sticky-top {
+  background: rgba(255, 255, 255, .82) !important;
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(0, 119, 182, .08);
+  transition: padding .35s var(--az-ease), box-shadow .35s var(--az-ease), background .35s;
+}
+.navbar.az-scrolled {
+  padding-top: .45rem !important; padding-bottom: .45rem !important;
+  box-shadow: 0 8px 30px rgba(1, 58, 99, .12) !important;
+  background: rgba(255, 255, 255, .94) !important;
+}
+.navbar-brand { transition: transform .3s var(--az-ease); }
+.navbar-brand:hover { transform: translateY(-1px); }
+.navbar-brand img, .brand-avatar { transition: transform .6s var(--az-ease); }
+.navbar-brand:hover img, .navbar-brand:hover .brand-avatar { transform: rotate(-12deg) scale(1.08); }
+.az-back-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px !important; margin-left: 10px;
+  border-radius: 30px; font-weight: 600; font-size: .85rem;
+  background: var(--az-grad); color: #fff !important; text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 119, 182, .3);
+  transition: transform .3s var(--az-ease), box-shadow .3s;
+}
+.az-back-chip:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 119, 182, .4); color: #fff !important; }
+.az-back-chip::after { display: none !important; }
+
+/* ---------- Tombol ---------- */
+.btn { position: relative; overflow: hidden; transition: transform .25s var(--az-ease), box-shadow .25s, background-color .25s, color .25s, border-color .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn-primary { background: var(--az-grad); border: none; box-shadow: 0 8px 20px rgba(0, 119, 182, .28); }
+.btn-primary:hover, .btn-primary:focus { background: var(--az-grad); box-shadow: 0 12px 28px rgba(0, 119, 182, .38); }
+.btn-primary::before, .az-shine::before {
+  content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg); transition: left .7s var(--az-ease);
+}
+.btn-primary:hover::before, .az-shine:hover::before { left: 140%; }
+.btn-outline-primary { border-color: var(--az-primary); color: var(--az-primary); }
+.btn-outline-primary:hover { background: var(--az-primary); border-color: var(--az-primary); box-shadow: 0 8px 20px rgba(0, 119, 182, .25); }
+.az-ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: rgba(255, 255, 255, .55); transform: scale(0);
+  animation: az-ripple .65s var(--az-ease) forwards;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.az-reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s var(--az-ease), transform .8s var(--az-ease); will-change: opacity, transform; }
+.az-reveal.az-left { transform: translateX(-40px); }
+.az-reveal.az-right { transform: translateX(40px); }
+.az-reveal.az-zoom { transform: scale(.92); }
+.az-reveal.az-in { opacity: 1; transform: none; }
+
+/* ---------- Back to top ---------- */
+#az-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 1050;
+  width: 52px; height: 52px; border-radius: 50%; border: none;
+  background: var(--az-grad); color: #fff; font-size: 1.3rem; font-weight: 700;
+  box-shadow: 0 10px 25px rgba(0, 119, 182, .4);
+  opacity: 0; visibility: hidden; transform: translateY(20px) scale(.8);
+  transition: all .4s var(--az-ease);
+  display: flex; align-items: center; justify-content: center;
+}
+#az-top.show { opacity: 1; visibility: visible; transform: none; }
+#az-top:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0, 119, 182, .5); }
+#az-top svg { position: absolute; inset: -4px; transform: rotate(-90deg); }
+#az-top circle { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 3; stroke-linecap: round; }
+
+/* ---------- Lightbox ---------- */
+#az-lightbox {
+  position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
+  background: rgba(1, 42, 74, .85); backdrop-filter: blur(6px);
+  opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; padding: 30px; cursor: zoom-out;
+}
+#az-lightbox.open { opacity: 1; visibility: visible; }
+#az-lightbox img {
+  max-width: min(1100px, 95vw); max-height: 86vh; border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45); transform: scale(.9); transition: transform .45s var(--az-ease);
+  background: #fff;
+}
+#az-lightbox.open img { transform: scale(1); }
+#az-lightbox .az-lb-cap { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #e7f5ff; font-size: .9rem; padding: 0 20px; }
+#az-lightbox .az-lb-close { position: absolute; top: 16px; right: 22px; color: #fff; font-size: 2rem; background: none; border: none; line-height: 1; }
+.az-zoomable { cursor: zoom-in; }
+
+/* ---------- Toast ---------- */
+#az-toast {
+  position: fixed; left: 50%; bottom: 30px; z-index: 10001;
+  transform: translate(-50%, 30px); opacity: 0; visibility: hidden;
+  background: var(--az-dark); color: #fff; padding: 12px 22px; border-radius: 40px;
+  box-shadow: 0 14px 30px rgba(1, 58, 99, .35); font-weight: 500; font-size: .92rem;
+  transition: all .45s var(--az-ease);
+}
+#az-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* =========================================================
+   PENINGKATAN HALAMAN LAPORAN (kelas bersama laporan*.html & laprak*.html)
+========================================================= */
+.laporan-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(120deg, #012a4a, #013a63, #0077b6, #0096c7, #013a63) !important;
+  background-size: 300% 300% !important;
+  animation: az-gradient 14s ease infinite;
+}
+.laporan-hero::after {
+  content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -180px; z-index: -1;
+  background: radial-gradient(circle, rgba(144, 224, 239, .45), transparent 65%);
+  border-radius: 50%; animation: az-float 9s ease-in-out infinite;
+}
+.az-blob {
+  position: absolute; border-radius: 50%; filter: blur(2px); z-index: -1; pointer-events: none;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .35), rgba(0, 180, 216, .12) 60%, transparent 70%);
+  animation: az-float 10s ease-in-out infinite;
+}
+.laporan-cover { animation: az-rise 1s var(--az-ease) both; transition: transform .4s var(--az-ease), box-shadow .4s; }
+.laporan-cover:hover { box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
+.laporan-cover h1 {
+  background: linear-gradient(90deg, #ffffff, #caf0f8, #ffffff);
+  background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  animation: az-shimmer 5s linear infinite;
+}
+.report-body { border: 1px solid rgba(0, 119, 182, .08); box-shadow: var(--az-shadow) !important; }
+.report-body h3 { position: relative; }
+.step-card, .qa-box, .tujuan-item, .kesimpulan-box {
+  transition: transform .35s var(--az-ease), box-shadow .35s var(--az-ease), border-color .35s, background .35s;
+}
+.step-card:hover, .qa-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 119, 182, .14);
+}
+.tujuan-item:hover { transform: translateX(6px); }
+.tujuan-icon { box-shadow: 0 0 0 0 rgba(0, 150, 199, .5); animation: az-pulse 2.6s infinite; }
+.bab-divider {
+  position: relative; overflow: hidden;
+  background: linear-gradient(90deg, #013a63, #0077b6, #00b4d8, #013a63) !important;
+  background-size: 300% 100% !important; animation: az-gradient 10s ease infinite;
+  box-shadow: 0 8px 22px rgba(0, 119, 182, .25);
+}
+.bab-divider::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: skewX(-20deg); animation: az-sweep 4.5s ease-in-out infinite;
+}
+.code-block { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 10px 24px rgba(13, 17, 23, .25); }
+.code-wrapper:hover .code-block { box-shadow: inset 0 0 0 1px rgba(0, 180, 216, .35), 0 14px 30px rgba(13, 17, 23, .3); }
+.laporan-nav-pills { position: sticky; top: 76px; z-index: 20; padding: 10px; margin-left: -10px; margin-right: -10px; border-radius: 40px; }
+.laporan-nav-pills.az-stuck { background: rgba(255, 255, 255, .85); backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(1, 58, 99, .1); }
+.laporan-nav-pills .nav-link { transition: all .3s var(--az-ease) !important; }
+.laporan-nav-pills .nav-link:hover { transform: translateY(-2px); }
+.laporan-nav-pills .nav-link.active { box-shadow: 0 6px 16px rgba(0, 150, 199, .4); }
+.report-body figure img { transition: transform .5s var(--az-ease), box-shadow .5s; }
+.report-body figure img:hover { transform: scale(1.03); box-shadow: 0 18px 40px rgba(1, 58, 99, .25) !important; }
+.arch-table tbody tr { transition: background .25s; }
+.arch-table tbody tr:hover { background: #e7f5ff !important; }
+.kesimpulan-box:hover { box-shadow: 0 16px 34px rgba(0, 119, 182, .18); }
+.az-readtime {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+  background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .3);
+  padding: 5px 14px; border-radius: 30px; font-size: .8rem; color: #e7f5ff;
+}
+
+/* Footer (semua halaman) */
+footer.ocean-footer, footer.py-4 { position: relative; }
+footer a { transition: color .25s, opacity .25s; }
+footer a:hover { opacity: .85; }
+
+/* ---------- Keyframes ---------- */
+@keyframes az-spin { to { transform: rotate(360deg); } }
+@keyframes az-wave { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes az-ripple { to { transform: scale(4); opacity: 0; } }
+@keyframes az-gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes az-float { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(20px, -25px) scale(1.05); } 66% { transform: translate(-15px, 15px) scale(.97); } }
+@keyframes az-rise { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes az-shimmer { to { background-position: 200% center; } }
+@keyframes az-pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 150, 199, .5); } 70% { box-shadow: 0 0 0 10px rgba(0, 150, 199, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 150, 199, 0); } }
+@keyframes az-sweep { 0% { left: -60%; } 60%, 100% { left: 130%; } }
+
+/* ---------- Hormati preferensi gerak ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .az-reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 768px) {
+  .laporan-nav-pills { position: static; }
+  #az-top { right: 14px; bottom: 14px; width: 46px; height: 46px; }
+}

@@ -1,116 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - Profil Saya</title>
+  <title>About — Profil Ahmad Zahran</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="custom.css" rel="stylesheet">
+  <link href="assets/css/site.css" rel="stylesheet">
 </head>
 
-<body>
+<body id="top">
 
 <!-- ========== NAVBAR ========== -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white py-3 sticky-top shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-light py-3 sticky-top shadow-sm">
   <div class="container">
-    <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="#">
-      <img src="images/logo.png" alt="Logo"
-           style="height: 40px; width: 40px; object-fit: cover;" class="me-2">
+    <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="index.html">
+      <img src="images/logo.png" alt="Logo Ahmad Zahran"
+           style="height: 40px; width: 40px; object-fit: cover; border-radius: 10px;" class="me-2">
       Ahmad Zahran
     </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
         <li class="nav-item"><a class="nav-link" href="portofolio.html">Portofolio</a></li>
         <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <a href="kontak.html" class="btn btn-primary btn-sm px-3 py-2 rounded-pill fw-semibold">
+            Hubungi Saya →
+          </a>
+        </li>
       </ul>
-
-      <form class="d-flex ms-3">
-        <input class="form-control me-2" type="search" placeholder="Search">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
     </div>
   </div>
 </nav>
 
 <!-- ========== HERO ABOUT ========== -->
-<div class="container-fluid about py-6">
-  <div class="container">
-    <div class="row align-items-center">
+<header class="az-hero az-hero-compact">
+  <span class="az-blob" style="width:380px;height:380px;right:-110px;top:-110px;"></span>
+  <span class="az-blob" style="width:240px;height:240px;left:-60px;bottom:20px;animation-delay:-3s;"></span>
 
-      <div class="col-md-5 text-white">
-        <h1 class="display-4 fw-bold mb-3">I am Ahmad Zahran</h1>
-        <p class="fs-5">
-          Saya adalah mahasiswa biasa yang sedang mencari jati diri, kadang bisa berbicara di depan banyak orang,
-          kadang juga bisa berbicara sendiri di depan komputer.
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 text-center text-lg-start">
+        <div class="az-hero-pill mb-3">
+          <span class="az-dot-live"></span>
+          Tentang Saya
+        </div>
+        <h1 class="az-hero-title mb-3">
+          I am <span class="az-grad-text">Ahmad Zahran</span>
+        </h1>
+        <p class="fs-5 mb-4" style="color: #d8f3ff; line-height: 1.8;">
+          Saya adalah mahasiswa Informatika yang sedang menempuh perjalanan menemukan karya terbaik—kadang berbicara di depan banyak orang sebagai MC, kadang juga fokus berdiskusi sendiri di depan layar komputer.
         </p>
-      </div>
-
-      <div class="col-md-7">
-        <div class="row g-3">
-          <div class="col-6">
-            <img src="images/about1.png" class="img-fluid rounded shadow-sm" alt="About 1">
-          </div>
-          <div class="col-6">
-            <img src="images/about2.png" class="img-fluid rounded shadow-sm" alt="About 2">
-          </div>
+        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2">
+          <a href="portofolio.html" class="btn btn-light text-primary fw-bold px-4 py-2 rounded-pill">Lihat Portofolio</a>
+          <a href="kontak.html" class="btn btn-outline-light fw-semibold px-4 py-2 rounded-pill">Kontak</a>
         </div>
       </div>
 
+      <div class="col-lg-7">
+        <div class="row g-3 align-items-center">
+          <div class="col-6">
+            <div class="az-hero-card p-2 az-float-img">
+              <img src="images/about1.png" class="img-fluid rounded-4 w-100 az-lightbox-img" style="object-fit: cover; max-height: 320px;" alt="Foto Profil Ahmad Zahran 1">
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="az-hero-card p-2 az-float-img" style="animation-delay: -3s;">
+              <img src="images/about2.png" class="img-fluid rounded-4 w-100 az-lightbox-img" style="object-fit: cover; max-height: 320px;" alt="Foto Profil Ahmad Zahran 2">
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+
+  <div class="az-hero-wave">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path fill="#f4f9fc" d="M0,48 C240,95 480,0 720,42 C960,84 1200,15 1440,52 L1440,90 L0,90 Z"></path>
+    </svg>
+  </div>
+</header>
 
 <!-- ========== PERJALANAN & SKILLS ========== -->
 <section class="py-5">
   <div class="container">
-    <h2 class="text-center section-title mb-5">Perjalanan & Skills Saya</h2>
+    <div class="text-center mb-5 az-section-head">
+      <span class="az-section-badge">Rekam Jejak</span>
+      <h2 class="section-title">Perjalanan &amp; Skills Saya</h2>
+      <p class="text-muted">Pendidikan, pengalaman organisasi, serta keahlian teknis yang terus dikembangkan</p>
+      <div class="az-section-line"></div>
+    </div>
 
-    <div class="row g-4">
-
+    <div class="row g-5">
       <!-- Timeline -->
-      <div class="col-md-6">
+      <div class="col-lg-6">
+        <h4 class="fw-bold mb-4" style="color: var(--ocean-dark);">🎓 Pendidikan &amp; Pengalaman</h4>
         <div class="timeline">
-
-          <div class="mb-4 p-4 bg-white shadow-sm rounded">
-            <h4 class="fw-bold">Pendidikan</h4>
-            <ul class="mt-2">
-              <li><b>2024 - Sekarang</b> — S1 Informatika</li>
-              <li><b>2021 - 2024</b> — MAN 1 Sungai Penuh</li>
-            </ul>
+          <div class="timeline-item">
+            <span class="badge rounded-pill bg-primary mb-2">2024 – Sekarang</span>
+            <h5 class="mb-1">S1 Informatika — Universitas Andalas</h5>
+            <p class="text-muted mb-0 small">Mendalami pengembangan web (Laravel), aplikasi mobile (Flutter), basis data, dan rekayasa perangkat lunak.</p>
           </div>
 
-          <div class="mb-4 p-4 bg-white shadow-sm rounded">
-            <h4 class="fw-bold">Pengalaman</h4>
-            <ul class="mt-2">
-              <li>Menjadi mahasiswa informatika seperti biasanya</li>
-              <li>Manajemen event kemahasiswaan</li>
-              <li>Menjadi MC (Master of Ceremony)</li>
-            </ul>
+          <div class="timeline-item">
+            <span class="badge rounded-pill bg-info text-dark mb-2">2021 – 2024</span>
+            <h5 class="mb-1">MAN 1 Sungai Penuh</h5>
+            <p class="text-muted mb-0 small">Menyelesaikan pendidikan menengah atas dan mulai aktif di kegiatan organisasi serta teknologi.</p>
           </div>
 
+          <div class="timeline-item">
+            <span class="badge rounded-pill bg-primary mb-2">Pengalaman</span>
+            <h5 class="mb-2">Organisasi &amp; Public Speaking</h5>
+            <ul class="text-muted mb-0 small ps-3">
+              <li>Menjadi mahasiswa Informatika aktif dengan proyek praktikum &amp; tim.</li>
+              <li>Manajemen event kemahasiswaan.</li>
+              <li>Menjadi MC (<em>Master of Ceremony</em>) di berbagai acara.</li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <!-- Accordion Skills -->
-      <div class="col-md-6">
-        <div class="accordion" id="skillsAccordion">
+      <!-- Skill Bars + Accordion -->
+      <div class="col-lg-6">
+        <h4 class="fw-bold mb-4" style="color: var(--ocean-dark);">⚡ Kemampuan Teknis</h4>
 
+        <div class="az-form-card p-4 mb-4 az-card-anim">
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small fw-semibold mb-1">
+              <span>HTML, CSS &amp; Bootstrap</span><span>90%</span>
+            </div>
+            <div class="az-skill-bar"><div class="az-skill-fill" data-width="90%"></div></div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small fw-semibold mb-1">
+              <span>Flutter &amp; Dart (Mobile)</span><span>85%</span>
+            </div>
+            <div class="az-skill-bar"><div class="az-skill-fill" data-width="85%"></div></div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small fw-semibold mb-1">
+              <span>Laravel &amp; PHP</span><span>82%</span>
+            </div>
+            <div class="az-skill-bar"><div class="az-skill-fill" data-width="82%"></div></div>
+          </div>
+          <div class="mb-0">
+            <div class="d-flex justify-content-between small fw-semibold mb-1">
+              <span>Java, Python &amp; JavaScript</span><span>80%</span>
+            </div>
+            <div class="az-skill-bar"><div class="az-skill-fill" data-width="80%"></div></div>
+          </div>
+        </div>
+
+        <div class="accordion az-card-anim" id="skillsAccordion">
           <div class="accordion-item">
             <h2 class="accordion-header" id="skillOne">
               <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
-                Programming Languages
+                💻 Programming Languages
               </button>
             </h2>
             <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#skillsAccordion">
               <div class="accordion-body">
-                Java, Python, JavaScript, HTML, CSS
+                Dart, PHP, Java, Python, JavaScript, HTML, CSS
               </div>
             </div>
           </div>
@@ -118,12 +175,12 @@
           <div class="accordion-item">
             <h2 class="accordion-header" id="skillTwo">
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
-                Tools & Framework
+                🛠️ Tools &amp; Framework
               </button>
             </h2>
             <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#skillsAccordion">
               <div class="accordion-body">
-                Bootstrap, Eclipse, VS Code, GitHub
+                Flutter, Laravel, Bootstrap, Firebase, SQLite, VS Code, Eclipse, GitHub
               </div>
             </div>
           </div>
@@ -131,60 +188,59 @@
           <div class="accordion-item">
             <h2 class="accordion-header" id="skillThree">
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
-                Soft Skills
+                🤝 Soft Skills
               </button>
             </h2>
             <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#skillsAccordion">
               <div class="accordion-body">
-                Problem Solving, Kerja Tim, Komunikasi, Manajemen Pikiran
+                Problem Solving, Kerja Tim, Public Speaking (MC), Komunikasi, Manajemen Waktu &amp; Pikiran
               </div>
             </div>
           </div>
-
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- ========== FOOTER ========== -->
-<footer class="py-4 ocean-footer text-white">
+<footer class="ocean-footer text-white">
   <div class="container">
-
-    <div class="row align-items-start text-center text-md-start">
-      <div class="col-md-4 mb-4 text-center">
+    <div class="row align-items-start text-center text-md-start g-4">
+      <div class="col-md-4 text-center text-md-start">
         <h5 class="fw-bold mb-1">Ahmad Zahran</h5>
-        <small>Website Portofolio & Informasi Pribadi</small>
+        <small style="color: #caf0f8;">Website Portofolio &amp; Dokumentasi Praktikum Informatika</small>
       </div>
 
-      <div class="col-md-4 mb-4 text-center">
+      <div class="col-md-4 text-center">
         <h5 class="fw-bold mb-3">Social</h5>
-        <a href="https://www.instagram.com/ahmad_zahran1011/" class="text-white mx-2">Instagram</a>
-        <a href="mailto:zahranahmad91@gmail.com" class="text-white mx-2">Email</a>
-        <a href="kontak.html" class="text-white mx-2">Kontak</a>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="https://www.instagram.com/ahmad_zahran1011/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="mailto:zahranahmad91@gmail.com">Email</a>
+          <a href="https://github.com/AhmadZahran1011" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
       </div>
 
-      <div class="col-md-4 mb-4 text-center">
+      <div class="col-md-4 text-center text-md-end">
         <h5 class="text-uppercase mb-3 fw-bold">Menu</h5>
-        <ul class="list-unstyled footer-menu">
+        <ul class="list-unstyled footer-menu mb-0">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="portofolio.html">Portofolio</a></li>
-          <li><a href="kontak.html">Contact</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
         </ul>
       </div>
     </div>
 
-    <hr class="border-light">
-    <div class="text-center small mt-2">
+    <hr class="border-light opacity-25 my-4">
+    <div class="text-center small" style="color: #caf0f8;">
       © <span id="year4"></span> Ahmad Zahran — All Rights Reserved
     </div>
-
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/site.js"></script>
 <script>
   document.getElementById('year4').textContent = new Date().getFullYear();
 </script>

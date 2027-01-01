@@ -3,253 +3,298 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portofolio - Ahmad Zahran</title>
+  <title>Portofolio &amp; Laporan Praktikum — Ahmad Zahran</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="custom.css" rel="stylesheet">
+  <link href="assets/css/site.css" rel="stylesheet">
 </head>
 
-<body>
+<body id="top">
 
   <!-- ========== NAVBAR ========== -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 sticky-top shadow-sm">
+  <nav class="navbar navbar-expand-lg navbar-light py-3 sticky-top shadow-sm">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="#">
-        <img src="images/logo.png" alt="Logo" class="me-2" style="height: 40px; width: 40px; object-fit: cover;">
+      <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="index.html">
+        <img src="images/logo.png" alt="Logo Ahmad Zahran" class="me-2" style="height: 40px; width: 40px; object-fit: cover; border-radius: 10px;">
         Ahmad Zahran
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link active" href="portofolio.html">Portofolio</a></li>
           <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <a href="#laporan-praktikum" class="btn btn-primary btn-sm px-3 py-2 rounded-pill fw-semibold">
+              Laporan Praktikum ↓
+            </a>
+          </li>
         </ul>
-        <form class="d-flex ms-3" role="search">
-          <input class="form-control me-2" type="search" placeholder="Search">
-          <button class="btn btn-outline-success" type="submit">Search</button>
-        </form>
       </div>
     </div>
   </nav>
 
   <!-- ========== HERO PORTOFOLIO ========== -->
-  <div class="container-fluid portofolio pb-5">
-    <h1 class="display-3 fw-bold mb-4 text-center">Portofolio</h1>
+  <header class="az-hero az-hero-compact text-center">
+    <span class="az-blob" style="width:400px;height:400px;right:-110px;top:-120px;"></span>
+    <span class="az-blob" style="width:240px;height:240px;left:-60px;bottom:10px;animation-delay:-3s;"></span>
 
-    <!-- Filter Buttons -->
-    <div class="container text-center my-4">
-      <button class="btn btn-outline-primary mx-2 filter-btn active" data-filter="all">All</button>
-      <button class="btn btn-outline-primary mx-2 filter-btn" data-filter="web">Website</button>
-      <button class="btn btn-outline-primary mx-2 filter-btn" data-filter="java">Java</button>
-      <button class="btn btn-outline-primary mx-2 filter-btn" data-filter="mobile">Mobile</button>
-    </div>
+    <div class="container position-relative">
+      <div class="az-hero-pill mb-3">
+        <span class="az-dot-live"></span>
+        6 Proyek Pilihan · 14 Laporan Praktikum
+      </div>
+      <h1 class="az-hero-title mb-3">Portofolio <span class="az-grad-text">&amp; Karya</span></h1>
+      <p class="mx-auto mb-4" style="color: #d8f3ff; max-width: 620px;">
+        Kumpulan proyek aplikasi Desktop, Web, dan Mobile serta dokumentasi lengkap laporan praktikum perkuliahan.
+      </p>
 
-    <!-- Portfolio Grid -->
-    <div class="container mt-4">
-      <div class="row" id="portfolioGrid">
-
-        <div class="col-md-4 mb-4 portfolio-item" data-category="java">
-          <div class="card h-100 portfolio-card" data-bs-toggle="modal" data-bs-target="#modal1">
-            <img src="images/porto1.png" class="card-img-top" alt="LaundryApp">
-            <div class="card-body">
-              <h5 class="card-title">LaundryApp</h5>
-              <span class="badge bg-primary category-badge">Java</span>
-              <p class="card-text mt-2">Aplikasi manajemen laundry berbasis Java Swing.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4 portfolio-item" data-category="web">
-          <div class="card h-100 portfolio-card" data-bs-toggle="modal" data-bs-target="#modal2">
-            <img src="images/porto2.png" class="card-img-top" alt="AppBelajar">
-            <div class="card-body">
-              <h5 class="card-title">AppBelajar</h5>
-              <span class="badge bg-success category-badge">Website</span>
-              <p class="card-text mt-2">Platform web modul pembelajaran.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4 portfolio-item" data-category="java">
-          <div class="card h-100 portfolio-card" data-bs-toggle="modal" data-bs-target="#modal3">
-            <img src="images/porto3.png" class="card-img-top" alt="GUI Sederhana">
-            <div class="card-body">
-              <h5 class="card-title">GUI Sederhana</h5>
-              <span class="badge bg-primary category-badge">Java</span>
-              <p class="card-text mt-2">Proyek latihan GUI menggunakan Java Swing.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4 portfolio-item" data-category="mobile">
-          <div class="card h-100 portfolio-card" data-bs-toggle="modal" data-bs-target="#modal4">
-            <img src="images/porto4.png" class="card-img-top" alt="Pengumuman Kelulusan">
-            <div class="card-body">
-              <h5 class="card-title">Pengumuman Kelulusan</h5>
-              <span class="badge bg-warning category-badge">Mobile</span>
-              <p class="card-text mt-2">Aplikasi pengumuman kelulusan sederhana untuk platform mobile.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4 portfolio-item" data-category="web">
-          <div class="card h-100 portfolio-card" data-bs-toggle="modal" data-bs-target="#modal5">
-            <img src="images/porto5.png" class="card-img-top" alt="Web Portfolio">
-            <div class="card-body">
-              <h5 class="card-title">Web Portfolio</h5>
-              <span class="badge bg-success category-badge">Website</span>
-              <p class="card-text mt-2">Website portofolio modern dan responsif.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4 portfolio-item" data-category="java">
-          <div class="card h-100 portfolio-card" data-bs-toggle="modal" data-bs-target="#modal6">
-            <img src="images/porto6.png" class="card-img-top" alt="Kalkulator Sederhana">
-            <div class="card-body">
-              <h5 class="card-title">Kalkulator Sederhana</h5>
-              <span class="badge bg-primary category-badge">Java</span>
-              <p class="card-text mt-2">Kalkulator aritmatika sederhana menggunakan GUI.</p>
-            </div>
-          </div>
-        </div>
-
+      <!-- Filter Proyek -->
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button type="button" class="btn filter-btn active" data-filter="all">Semua Proyek</button>
+        <button type="button" class="btn filter-btn" data-filter="web">Website</button>
+        <button type="button" class="btn filter-btn" data-filter="java">Java</button>
+        <button type="button" class="btn filter-btn" data-filter="mobile">Mobile</button>
       </div>
     </div>
-  </div><!-- /container-fluid portofolio -->
 
-
-  <!-- ========== MODALS ========== -->
-
-  <div class="modal fade" id="modal1" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">LaundryApp</h5>
-          <button class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <div id="carousel1" class="carousel slide mb-3">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="images/porto1.png" class="d-block w-100" alt="LaundryApp">
-              </div>
-            </div>
-          </div>
-          <p>Aplikasi laundry berbasis Java Swing dengan fitur transaksi dan laporan otomatis.</p>
-          <a href="https://github.com/AhmadZahran1011/2411532004_Project_Kelas_A" class="btn btn-primary" target="_blank">
-            Lihat di Github
-          </a>
-        </div>
-      </div>
+    <div class="az-hero-wave">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path fill="#f4f9fc" d="M0,48 C240,95 480,0 720,42 C960,84 1200,15 1440,52 L1440,90 L0,90 Z"></path>
+      </svg>
     </div>
-  </div>
+  </header>
 
-  <div class="modal fade" id="modal2" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">AppBelajar</h5>
-          <button class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <div id="carousel2" class="carousel slide mb-3">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="images/porto2.png" class="d-block w-100" alt="AppBelajar">
-              </div>
-            </div>
-          </div>
-          <p>Website pembelajaran interaktif menggunakan PWA.</p>
-          <a href="https://github.com/AhmadZahran1011/AppBelajar" class="btn btn-primary" target="_blank">
-            Lihat di Github
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal fade" id="modal3" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">GUI Sederhana</h5>
-          <button class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <img src="images/porto3.png" class="img-fluid mb-3" alt="GUI Sederhana">
-          <p>Proyek latihan GUI menggunakan Java Swing.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal fade" id="modal4" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Pengumuman Kelulusan</h5>
-          <button class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <img src="images/porto4.png" class="img-fluid mb-3" alt="Pengumuman Kelulusan">
-          <p>Aplikasi pengumuman kelulusan sederhana untuk platform mobile.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal fade" id="modal5" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Web Portfolio</h5>
-          <button class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <img src="images/porto5.png" class="img-fluid mb-3" alt="Web Portfolio">
-          <p>Website portofolio dengan desain modern dan responsif.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal fade" id="modal6" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Kalkulator Sederhana</h5>
-          <button class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <img src="images/porto6.png" class="img-fluid mb-3" alt="Kalkulator Sederhana">
-          <p>Kalkulator aritmatika sederhana menggunakan GUI.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ========== LAPORAN PRAKTIKUM ========== -->
+  <!-- ========== PORTFOLIO GRID ========== -->
   <section class="py-5">
     <div class="container">
-      <h2 class="section-title fw-bold mb-1 text-center">Laporan Praktikum</h2>
-      <p class="text-center text-muted mb-4">Dokumentasi laporan hasil praktikum perkuliahan</p>
+      <div class="row g-4" id="portfolioGrid">
 
-      <div class="row g-4 justify-content-center">
+        <div class="col-md-4 portfolio-item" data-category="java">
+          <div class="card h-100 portfolio-card az-tilt" data-bs-toggle="modal" data-bs-target="#modal1">
+            <div class="az-card-img-wrap">
+              <img src="images/porto1.png" class="card-img-top" alt="LaundryApp">
+              <div class="az-card-overlay"><span>Lihat Detail →</span></div>
+            </div>
+            <div class="card-body">
+              <span class="badge bg-primary rounded-pill mb-2">Java</span>
+              <h5 class="card-title fw-bold">LaundryApp</h5>
+              <p class="card-text text-muted small">Aplikasi manajemen laundry berbasis Java Swing dengan transaksi &amp; laporan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 portfolio-item" data-category="web">
+          <div class="card h-100 portfolio-card az-tilt" data-bs-toggle="modal" data-bs-target="#modal2">
+            <div class="az-card-img-wrap">
+              <img src="images/porto2.png" class="card-img-top" alt="AppBelajar">
+              <div class="az-card-overlay"><span>Lihat Detail →</span></div>
+            </div>
+            <div class="card-body">
+              <span class="badge bg-info text-dark rounded-pill mb-2">Website</span>
+              <h5 class="card-title fw-bold">AppBelajar</h5>
+              <p class="card-text text-muted small">Platform web modul pembelajaran interaktif menggunakan PWA.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 portfolio-item" data-category="java">
+          <div class="card h-100 portfolio-card az-tilt" data-bs-toggle="modal" data-bs-target="#modal3">
+            <div class="az-card-img-wrap">
+              <img src="images/porto3.png" class="card-img-top" alt="GUI Sederhana">
+              <div class="az-card-overlay"><span>Lihat Detail →</span></div>
+            </div>
+            <div class="card-body">
+              <span class="badge bg-primary rounded-pill mb-2">Java</span>
+              <h5 class="card-title fw-bold">GUI Sederhana</h5>
+              <p class="card-text text-muted small">Proyek latihan antarmuka desktop menggunakan Java Swing.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 portfolio-item" data-category="mobile">
+          <div class="card h-100 portfolio-card az-tilt" data-bs-toggle="modal" data-bs-target="#modal4">
+            <div class="az-card-img-wrap">
+              <img src="images/porto4.png" class="card-img-top" alt="Pengumuman Kelulusan">
+              <div class="az-card-overlay"><span>Lihat Detail →</span></div>
+            </div>
+            <div class="card-body">
+              <span class="badge bg-warning text-dark rounded-pill mb-2">Mobile</span>
+              <h5 class="card-title fw-bold">Pengumuman Kelulusan</h5>
+              <p class="card-text text-muted small">Aplikasi pengumuman kelulusan sederhana untuk platform mobile.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 portfolio-item" data-category="web">
+          <div class="card h-100 portfolio-card az-tilt" data-bs-toggle="modal" data-bs-target="#modal5">
+            <div class="az-card-img-wrap">
+              <img src="images/porto5.png" class="card-img-top" alt="Web Portfolio">
+              <div class="az-card-overlay"><span>Lihat Detail →</span></div>
+            </div>
+            <div class="card-body">
+              <span class="badge bg-info text-dark rounded-pill mb-2">Website</span>
+              <h5 class="card-title fw-bold">Web Portfolio</h5>
+              <p class="card-text text-muted small">Website portofolio modern dan responsif bertema biru laut.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 portfolio-item" data-category="java">
+          <div class="card h-100 portfolio-card az-tilt" data-bs-toggle="modal" data-bs-target="#modal6">
+            <div class="az-card-img-wrap">
+              <img src="images/porto6.png" class="card-img-top" alt="Kalkulator Sederhana">
+              <div class="az-card-overlay"><span>Lihat Detail →</span></div>
+            </div>
+            <div class="card-body">
+              <span class="badge bg-primary rounded-pill mb-2">Java</span>
+              <h5 class="card-title fw-bold">Kalkulator Sederhana</h5>
+              <p class="card-text text-muted small">Kalkulator aritmatika sederhana berbasis GUI Java Swing.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MODALS ========== -->
+  <div class="modal fade" id="modal1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" style="color: var(--ocean-dark);">LaundryApp</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <img src="images/porto1.png" class="img-fluid rounded-3 mb-3 w-100" alt="LaundryApp">
+          <p class="text-muted">Aplikasi laundry berbasis Java Swing dengan fitur transaksi dan laporan otomatis.</p>
+          <a href="https://github.com/AhmadZahran1011/2411532004_Project_Kelas_A" class="btn btn-primary rounded-pill px-4" target="_blank" rel="noopener noreferrer">
+            Lihat di GitHub →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" style="color: var(--ocean-dark);">AppBelajar</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <img src="images/porto2.png" class="img-fluid rounded-3 mb-3 w-100" alt="AppBelajar">
+          <p class="text-muted">Website pembelajaran interaktif menggunakan Progressive Web App (PWA).</p>
+          <a href="https://github.com/AhmadZahran1011/AppBelajar" class="btn btn-primary rounded-pill px-4" target="_blank" rel="noopener noreferrer">
+            Lihat di GitHub →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal3" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" style="color: var(--ocean-dark);">GUI Sederhana</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <img src="images/porto3.png" class="img-fluid rounded-3 mb-3 w-100" alt="GUI Sederhana">
+          <p class="text-muted">Proyek latihan GUI menggunakan Java Swing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal4" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" style="color: var(--ocean-dark);">Pengumuman Kelulusan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <img src="images/porto4.png" class="img-fluid rounded-3 mb-3 w-100" alt="Pengumuman Kelulusan">
+          <p class="text-muted">Aplikasi pengumuman kelulusan sederhana untuk platform mobile.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal5" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" style="color: var(--ocean-dark);">Web Portfolio</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <img src="images/porto5.png" class="img-fluid rounded-3 mb-3 w-100" alt="Web Portfolio">
+          <p class="text-muted">Website portofolio dengan desain modern dan responsif.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal6" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" style="color: var(--ocean-dark);">Kalkulator Sederhana</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <img src="images/porto6.png" class="img-fluid rounded-3 mb-3 w-100" alt="Kalkulator Sederhana">
+          <p class="text-muted">Kalkulator aritmatika sederhana menggunakan GUI.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== LAPORAN PRAKTIKUM ========== -->
+  <section class="py-5" id="laporan-praktikum">
+    <div class="container">
+      <div class="text-center mb-4 az-section-head">
+        <span class="az-section-badge">Dokumentasi Akademik</span>
+        <h2 class="section-title">Laporan Praktikum</h2>
+        <p class="text-muted mb-0">Dokumentasi lengkap praktikum Aplikasi Mobile (Flutter) &amp; Pemrograman Web (Laravel)</p>
+        <div class="az-section-line"></div>
+      </div>
+
+      <!-- Filter & Pencarian Laporan -->
+      <div class="row g-3 align-items-center justify-content-between mb-4">
+        <div class="col-md-auto d-flex flex-wrap gap-2 justify-content-center">
+          <button type="button" class="btn filter-btn-light active" data-report-filter="all">Semua (14)</button>
+          <button type="button" class="btn filter-btn-light" data-report-filter="mobile">📱 Aplikasi Mobile (10)</button>
+          <button type="button" class="btn filter-btn-light" data-report-filter="web">🌐 Pemrograman Web (4)</button>
+        </div>
+        <div class="col-md-4">
+          <input type="search" id="reportSearch" class="form-control rounded-pill px-4 shadow-sm" placeholder="🔍 Cari laporan (mis. SQLite, Laravel, API)...">
+        </div>
+      </div>
+
+      <div id="reportEmpty" class="alert alert-info text-center rounded-4 d-none">
+        Tidak ada laporan yang cocok dengan kata kunci tersebut.
+      </div>
+
+      <div class="row g-4 justify-content-center" id="reportGrid">
 
         <!-- Laporan Aplikasi Mobile (Praktikum 1) -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <div class="col-md-4 laporan-card-col" data-report-cat="mobile">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📱</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Aplikasi Mobile</div>
+                <div style="font-size:2.8rem;">📱</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Aplikasi Mobile</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -258,7 +303,7 @@
                 <span class="badge bg-secondary">Praktikum 1</span>
               </div>
               <h5 class="card-title fw-bold">Basic Form &amp; Kalkulator</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
+              <p class="card-text text-muted small">
                 Pengelolaan Input Widgets, Form Validation, State Management (setState), serta pembuatan Kalkulator Kabataku interaktif.
               </p>
               <a href="laprak1_mobile.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
@@ -267,12 +312,12 @@
         </div>
 
         <!-- Laporan Aplikasi Mobile (Praktikum 2) -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <div class="col-md-4 laporan-card-col" data-report-cat="mobile">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📱</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Aplikasi Mobile</div>
+                <div style="font-size:2.8rem;">📱</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Aplikasi Mobile</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -281,7 +326,7 @@
                 <span class="badge bg-secondary">Praktikum 2</span>
               </div>
               <h5 class="card-title fw-bold">Layout &amp; UI Components</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
+              <p class="card-text text-muted small">
                 Eksplorasi tata letak UI, komponen kustom, implementasi Widget Sapaan, Kartu Saldo, Tombol Aksi, dan Riwayat Transaksi.
               </p>
               <a href="laprak2_mobile.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
@@ -290,12 +335,12 @@
         </div>
 
         <!-- Laporan Aplikasi Mobile (Praktikum 3) -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <div class="col-md-4 laporan-card-col" data-report-cat="mobile">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📱</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Aplikasi Mobile</div>
+                <div style="font-size:2.8rem;">📱</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Aplikasi Mobile</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -304,7 +349,7 @@
                 <span class="badge bg-secondary">Praktikum 3</span>
               </div>
               <h5 class="card-title fw-bold">Navigation &amp; Routing</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
+              <p class="card-text text-muted small">
                 Penerapan navigasi antar halaman, perpindahan layar, passing data via Route Arguments, serta implementasi Bottom Navigation Bar.
               </p>
               <a href="laprak3_mobile.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
@@ -313,12 +358,12 @@
         </div>
 
         <!-- Laporan Aplikasi Mobile (Praktikum 4) -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <div class="col-md-4 laporan-card-col" data-report-cat="mobile">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📱</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Aplikasi Mobile</div>
+                <div style="font-size:2.8rem;">📱</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Aplikasi Mobile</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -327,7 +372,7 @@
                 <span class="badge bg-secondary">Praktikum 4</span>
               </div>
               <h5 class="card-title fw-bold">Navigasi Lanjutan &amp; Passing Data</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
+              <p class="card-text text-muted small">
                 Implementasi Navigator.push/pop, konstruktor berparameter untuk pengiriman data antar layar, serta form input dengan date picker dan validasi.
               </p>
               <a href="laprak4_mobile.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
@@ -336,12 +381,12 @@
         </div>
 
         <!-- Laporan Aplikasi Mobile (Praktikum 5) -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <div class="col-md-4 laporan-card-col" data-report-cat="mobile">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📱</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Aplikasi Mobile</div>
+                <div style="font-size:2.8rem;">💳</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Aplikasi Mobile</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -349,9 +394,9 @@
                 <span class="badge bg-warning text-dark">Flutter</span>
                 <span class="badge bg-secondary">Praktikum 5</span>
               </div>
-              <h5 class="card-title fw-bold">Laprak 5 Mobile</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
-                Laporan Praktikum Pemrograman Mobile: Autentikasi pengguna, navigasi multi-layar, model data, dan manajemen transaksi lokal pada App Dompet.
+              <h5 class="card-title fw-bold">Laprak 5 Mobile — App Dompet</h5>
+              <p class="card-text text-muted small">
+                Autentikasi pengguna, navigasi multi-layar, model data, dan manajemen transaksi lokal pada App Dompet.
               </p>
               <a href="laprak5_mobile.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
             </div>
@@ -359,12 +404,12 @@
         </div>
 
         <!-- Laporan Aplikasi Mobile (Praktikum 6) -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <div class="col-md-4 laporan-card-col" data-report-cat="mobile">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📱</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Aplikasi Mobile</div>
+                <div style="font-size:2.8rem;">⚙️</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Aplikasi Mobile</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -372,22 +417,22 @@
                 <span class="badge bg-warning text-dark">Flutter</span>
                 <span class="badge bg-secondary">Praktikum 6</span>
               </div>
-              <h5 class="card-title fw-bold">Laprak 6 Mobile</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
-                Laporan Praktikum Pemrograman Mobile.
+              <h5 class="card-title fw-bold">Laprak 6 Mobile — State Management</h5>
+              <p class="card-text text-muted small">
+                Perbandingan Local State (setState) dan Global State (Provider) pada aplikasi katalog resep ResepKu.
               </p>
               <a href="laprak6_mobile.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
             </div>
           </div>
         </div>
 
-        <!-- Laporan Aplikasi Mobile (Praktikum 7) - BARU -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <!-- Laporan Aplikasi Mobile (Praktikum 7) -->
+        <div class="col-md-4 laporan-card-col" data-report-cat="mobile">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📱</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Aplikasi Mobile</div>
+                <div style="font-size:2.8rem;">🖼️</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Aplikasi Mobile</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -395,22 +440,22 @@
                 <span class="badge bg-warning text-dark">Flutter</span>
                 <span class="badge bg-secondary">Praktikum 7</span>
               </div>
-              <h5 class="card-title fw-bold">Laprak 7 Mobile</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
-                Laporan Praktikum Pemrograman Mobile.
+              <h5 class="card-title fw-bold">Laprak 7 Mobile — Assets &amp; GridView</h5>
+              <p class="card-text text-muted small">
+                Pengelolaan Assets, Network Images (Image.network), serta tata letak daftar dinamis ListView &amp; GridView pada ResepKu.
               </p>
               <a href="laprak7_mobile.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
             </div>
           </div>
         </div>
 
-        <!-- Laporan Aplikasi Mobile (Praktikum 8) - BARU -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <!-- Laporan Aplikasi Mobile (Praktikum 8) -->
+        <div class="col-md-4 laporan-card-col" data-report-cat="mobile">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📱</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Aplikasi Mobile</div>
+                <div style="font-size:2.8rem;">🌐</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Aplikasi Mobile</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -418,22 +463,22 @@
                 <span class="badge bg-warning text-dark">Flutter</span>
                 <span class="badge bg-secondary">Praktikum 8</span>
               </div>
-              <h5 class="card-title fw-bold">Laprak 8 Mobile</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
-                Laporan Praktikum Pemrograman Mobile.
+              <h5 class="card-title fw-bold">Laprak 8 Mobile — HTTP &amp; REST API</h5>
+              <p class="card-text text-muted small">
+                Integrasi REST API dummyjson.com (GET, POST, PUT, DELETE), RecipeService, dan FutureBuilder pada ResepKu.
               </p>
               <a href="laprak8_mobile.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
             </div>
           </div>
         </div>
 
-        <!-- Laporan Aplikasi Mobile (Praktikum 9) - BARU -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <!-- Laporan Aplikasi Mobile (Praktikum 9) -->
+        <div class="col-md-4 laporan-card-col" data-report-cat="mobile">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📱</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Aplikasi Mobile</div>
+                <div style="font-size:2.8rem;">💾</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Aplikasi Mobile</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -441,22 +486,22 @@
                 <span class="badge bg-warning text-dark">Flutter</span>
                 <span class="badge bg-secondary">Praktikum 9</span>
               </div>
-              <h5 class="card-title fw-bold">Laprak 9 Mobile</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
-                Laporan Praktikum Pemrograman Mobile.
+              <h5 class="card-title fw-bold">Laprak 9 Mobile — Local Storage &amp; SQLite</h5>
+              <p class="card-text text-muted small">
+                Penyimpanan pengaturan dengan SharedPreferencesAsync, CRUD SQLite (sqflite), dan migrasi database pada ResepKu.
               </p>
               <a href="laprak9_mobile.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
             </div>
           </div>
         </div>
 
-        <!-- Laporan Aplikasi Mobile (Praktikum 10) - BARU -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <!-- Laporan Aplikasi Mobile (Praktikum 10) -->
+        <div class="col-md-4 laporan-card-col" data-report-cat="mobile">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0284c7, #38bdf8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📱</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Aplikasi Mobile</div>
+                <div style="font-size:2.8rem;">🚀</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Aplikasi Mobile</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -464,9 +509,9 @@
                 <span class="badge bg-warning text-dark">Flutter</span>
                 <span class="badge bg-secondary">Praktikum 10</span>
               </div>
-              <h5 class="card-title fw-bold">Laprak 10 Mobile</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
-                Laporan Praktikum Pemrograman Mobile.
+              <h5 class="card-title fw-bold">Laprak 10 Mobile — Animasi, Firebase &amp; APK</h5>
+              <p class="card-text text-muted small">
+                Hero animation, AnimatedSwitcher, login Firebase Authentication, pengujian FakeAuthService, dan build APK rilis ResepKu.
               </p>
               <a href="laprak10_mobile.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
             </div>
@@ -474,12 +519,12 @@
         </div>
 
         <!-- Laporan Pemrograman Web (Praktikum 6) -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #013a63, #0096c7); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <div class="col-md-4 laporan-card-col" data-report-cat="web">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #013a63, #0096c7); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">📄</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Pemrograman Web</div>
+                <div style="font-size:2.8rem;">📄</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Pemrograman Web</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -488,7 +533,7 @@
                 <span class="badge bg-secondary">Praktikum 6</span>
               </div>
               <h5 class="card-title fw-bold">Instalasi Laravel</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
+              <p class="card-text text-muted small">
                 Instalasi dan konfigurasi Laravel menggunakan Composer, pembuatan Controller, View Blade, dan Routing dasar MVC.
               </p>
               <a href="laporan.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
@@ -497,12 +542,12 @@
         </div>
 
         <!-- Laporan Pemrograman Web (Praktikum 7) -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #0077b6, #00b4d8); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <div class="col-md-4 laporan-card-col" data-report-cat="web">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #0077b6, #00b4d8); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">🗄️</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Pemrograman Web</div>
+                <div style="font-size:2.8rem;">🗄️</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Pemrograman Web</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -511,7 +556,7 @@
                 <span class="badge bg-secondary">Praktikum 7</span>
               </div>
               <h5 class="card-title fw-bold">Migration, Seeding &amp; CRUD</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
+              <p class="card-text text-muted small">
                 Pengelolaan database dengan Migration &amp; Seeder, implementasi Model, Controller Resource, dan CRUD data mahasiswa.
               </p>
               <a href="laporan7.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
@@ -520,12 +565,12 @@
         </div>
 
         <!-- Laporan Pemrograman Web (Praktikum 8) -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #023e8a, #0096c7); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <div class="col-md-4 laporan-card-col" data-report-cat="web">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #023e8a, #0096c7); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">🔗</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Pemrograman Web</div>
+                <div style="font-size:2.8rem;">🔗</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Pemrograman Web</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -534,7 +579,7 @@
                 <span class="badge bg-secondary">Praktikum 8</span>
               </div>
               <h5 class="card-title fw-bold">Eloquent Relationship</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
+              <p class="card-text text-muted small">
                 Implementasi relasi One-to-Many dan Many-to-Many pada sistem akademik Laravel: Student, Major, dan Subject dengan Eager Loading.
               </p>
               <a href="laporan8.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
@@ -543,12 +588,12 @@
         </div>
 
         <!-- Laporan Pemrograman Web (Praktikum 9) -->
-        <div class="col-md-4">
-          <div class="card h-100 shadow-sm" style="border-radius:14px; overflow:hidden;">
-            <div style="background: linear-gradient(135deg, #005f73, #0a9396); height: 160px; display:flex; align-items:center; justify-content:center;">
+        <div class="col-md-4 laporan-card-col" data-report-cat="web">
+          <div class="card h-100 shadow-sm">
+            <div style="background: linear-gradient(135deg, #005f73, #0a9396); height: 150px; display:flex; align-items:center; justify-content:center;">
               <div class="text-center text-white">
-                <div style="font-size:3rem;">🏫</div>
-                <div class="fw-bold mt-1" style="font-size:0.9rem; opacity:0.9;">Pemrograman Web</div>
+                <div style="font-size:2.8rem;">🏫</div>
+                <div class="fw-bold mt-1" style="font-size:0.88rem; opacity:0.92;">Pemrograman Web</div>
               </div>
             </div>
             <div class="card-body d-flex flex-column">
@@ -557,7 +602,7 @@
                 <span class="badge bg-secondary">Praktikum 9</span>
               </div>
               <h5 class="card-title fw-bold">Laravel UI &amp; Sisfo</h5>
-              <p class="card-text text-muted" style="font-size:0.9rem;">
+              <p class="card-text text-muted small">
                 Studi kasus Sistem Informasi Sekolah: autentikasi Laravel UI, templating SB Admin 2, dan manajemen users CRUD lengkap.
               </p>
               <a href="laporan9.html" class="btn btn-primary w-100 mt-auto rounded-3">Lihat Laporan →</a>
@@ -569,49 +614,48 @@
     </div>
   </section>
 
-
   <!-- ========== FOOTER ========== -->
-  <footer class="py-4 ocean-footer text-white">
+  <footer class="ocean-footer text-white">
     <div class="container">
-      <div class="row align-items-start text-center text-md-start">
-
-        <div class="col-md-4 mb-4 text-center">
+      <div class="row align-items-start text-center text-md-start g-4">
+        <div class="col-md-4 text-center text-md-start">
           <h5 class="fw-bold mb-1">Ahmad Zahran</h5>
-          <small>Website Portofolio &amp; Informasi Pribadi</small>
+          <small style="color: #caf0f8;">Website Portofolio &amp; Dokumentasi Praktikum Informatika</small>
         </div>
 
-        <div class="col-md-4 mb-4 text-center">
+        <div class="col-md-4 text-center">
           <h5 class="fw-bold mb-3">Social</h5>
-          <a href="https://www.instagram.com/ahmad_zahran1011/" class="text-white mx-2">Instagram</a>
-          <a href="mailto:zahranahmad91@gmail.com" class="text-white mx-2">Email</a>
-          <a href="kontak.html" class="text-white mx-2">Kontak</a>
+          <div class="d-flex justify-content-center gap-3">
+            <a href="https://www.instagram.com/ahmad_zahran1011/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="mailto:zahranahmad91@gmail.com">Email</a>
+            <a href="https://github.com/AhmadZahran1011" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
 
-        <div class="col-md-4 mb-4 text-center">
+        <div class="col-md-4 text-center text-md-end">
           <h5 class="text-uppercase mb-3 fw-bold">Menu</h5>
-          <ul class="list-unstyled footer-menu">
+          <ul class="list-unstyled footer-menu mb-0">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="portofolio.html">Portofolio</a></li>
-            <li><a href="kontak.html">Contact</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
           </ul>
         </div>
-
       </div>
-      <hr class="border-light">
-      <div class="text-center small mt-2">
+
+      <hr class="border-light opacity-25 my-4">
+      <div class="text-center small" style="color: #caf0f8;">
         © <span id="year4"></span> Ahmad Zahran — All Rights Reserved
       </div>
     </div>
   </footer>
 
-
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/site.js"></script>
   <script>
-    // Tahun otomatis
     document.getElementById("year4").textContent = new Date().getFullYear();
 
-    // Filter portofolio
+    // Filter proyek portofolio
     const filterButtons = document.querySelectorAll(".filter-btn");
     const portfolioItems = document.querySelectorAll(".portfolio-item");
 
@@ -619,16 +663,44 @@
       button.addEventListener("click", () => {
         filterButtons.forEach(btn => btn.classList.remove("active"));
         button.classList.add("active");
-
         const filter = button.getAttribute("data-filter");
-
         portfolioItems.forEach(item => {
           const category = item.getAttribute("data-category");
-          item.style.display = (filter === "all" || category === filter) ? "block" : "none";
+          item.style.display = (filter === "all" || category === filter) ? "" : "none";
         });
       });
     });
-  </script>
 
+    // Filter & pencarian laporan praktikum
+    const reportBtns = document.querySelectorAll("[data-report-filter]");
+    const reportCards = document.querySelectorAll(".laporan-card-col");
+    const reportSearch = document.getElementById("reportSearch");
+    const reportEmpty = document.getElementById("reportEmpty");
+    let activeReportCat = "all";
+
+    function applyReportFilter() {
+      const q = (reportSearch.value || "").trim().toLowerCase();
+      let visible = 0;
+      reportCards.forEach(card => {
+        const cat = card.getAttribute("data-report-cat");
+        const matchCat = activeReportCat === "all" || cat === activeReportCat;
+        const matchText = !q || card.textContent.toLowerCase().includes(q);
+        const show = matchCat && matchText;
+        card.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      reportEmpty.classList.toggle("d-none", visible > 0);
+    }
+
+    reportBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        reportBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeReportCat = btn.getAttribute("data-report-filter");
+        applyReportFilter();
+      });
+    });
+    reportSearch.addEventListener("input", applyReportFilter);
+  </script>
 </body>
 </html>
